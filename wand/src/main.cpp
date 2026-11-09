@@ -1,0 +1,147 @@
+#include <Arduino.h>
+#include <Wire.h>
+
+constexpr int SDA_PIN = 11;
+constexpr int SCL_PIN = 12;
+constexpr uint32_t I2C_CLOCK_HZ = 400000;
+
+constexpr uint8_t IMU_ADDRESSES[] = {0x68, 0x69};
+constexpr uint8_t REG_SMPLRT_DIV = 0x19;
+constexpr uint8_t REG_CONFIG = 0x1A;
+constexpr uint8_t REG_GYRO_CONFIG = 0x1B;
+constexpr uint8_t REG_ACCEL_CONFIG = 0x1C;
+constexpr uint8_t REG_ACCEL_XOUT_H = 0x3B;
+constexpr uint8_t REG_PWR_MGMT_1 = 0x6B;
+constexpr uint8_t REG_WHO_AM_I = 0x75;
+
+constexpr uint8_t CLOCK_PLL_GYRO_X = 0x01;
+constexpr uint8_t DLPF_44_HZ = 0x03;
+constexpr uint8_t SAMPLE_DIV_100_HZ = 9;
+constexpr uint8_t GYRO_RANGE_500_DPS = 0x08;
+constexpr uint8_t ACCEL_RANGE_8_G = 0x10;
+constexpr float ACCEL_LSB_PER_G = 4096.0f;
+constexpr float GYRO_LSB_PER_DPS = 65.5f;
+
+constexpr uint32_t SAMPLE_PERIOD_US = 10000;
+constexpr uint32_t RETRY_PERIOD_MS = 1000;
+
+uint8_t imuAddress = 0;
+uint32_t nextSampleUs = 0;
+
+bool writeRegister(uint8_t reg, uint8_t value) {
+  Wire.beginTransmission(imuAddress);
+  Wire.write(reg);
+  Wire.write(value);
+  return Wire.endTransmission() == 0;
+}
+
+bool readRegisters(uint8_t reg, uint8_t *buffer, size_t length) {
+  Wire.beginTransmission(imuAddress);
+  Wire.write(reg);
+  if (Wire.endTransmission(false) != 0) {
+    return false;
+  }
+  if (Wire.requestFrom(imuAddress, static_cast<uint8_t>(length)) != length) {
+    return false;
+  }
+  for (size_t i = 0; i < length; i++) {
+    buffer[i] = Wire.read();
+  }
+  return true;
+}
+
+void listI2cDevices() {
+  Serial.print("# i2c devices:");
+  int found = 0;
+  for (uint8_t address = 1; address < 127; address++) {
+    Wire.beginTransmission(address);
+    if (Wire.endTransmission() == 0) {
+      Serial.printf(" 0x%02X", address);
+      found++;
+    }
+  }
+  Serial.println(found == 0 ? " none" : "");
+}
+
+uint8_t findImu() {
+  for (uint8_t address : IMU_ADDRESSES) {
+    Wire.beginTransmission(address);
+    if (Wire.endTransmission() == 0) {
+      return address;
+    }
+  }
+  return 0;
+}
+
+bool configureImu() {
+  if (!writeRegister(REG_PWR_MGMT_1, CLOCK_PLL_GYRO_X)) {
+    return false;
+  }
+  delay(100);
+  uint8_t whoAmI = 0;
+  readRegisters(REG_WHO_AM_I, &whoAmI, 1);
+  Serial.printf("# imu at 0x%02X, who_am_i 0x%02X\n", imuAddress, whoAmI);
+  return writeRegister(REG_CONFIG, DLPF_44_HZ) &&
+         writeRegister(REG_SMPLRT_DIV, SAMPLE_DIV_100_HZ) &&
+         writeRegister(REG_GYRO_CONFIG, GYRO_RANGE_500_DPS) &&
+         writeRegister(REG_ACCEL_CONFIG, ACCEL_RANGE_8_G);
+}
+
+bool connectImu() {
+  listI2cDevices();
+  imuAddress = findImu();
+  if (imuAddress == 0) {
+    Serial.println("# imu not found at 0x68 or 0x69");
+    return false;
+  }
+  if (!configureImu()) {
+    Serial.println("# imu configuration failed");
+    imuAddress = 0;
+    return false;
+  }
+  Serial.println("t_ms,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps");
+  return true;
+}
+
+int16_t toInt16(const uint8_t *bytes) {
+  return static_cast<int16_t>((bytes[0] << 8) | bytes[1]);
+}
+
+void printSample() {
+  uint8_t raw[14];
+  if (!readRegisters(REG_ACCEL_XOUT_H, raw, sizeof(raw))) {
+    Serial.println("# imu read failed");
+    imuAddress = 0;
+    return;
+  }
+  Serial.printf("%lu,%.3f,%.3f,%.3f,%.2f,%.2f,%.2f\n",
+                millis(),
+                toInt16(raw + 0) / ACCEL_LSB_PER_G,
+                toInt16(raw + 2) / ACCEL_LSB_PER_G,
+                toInt16(raw + 4) / ACCEL_LSB_PER_G,
+                toInt16(raw + 8) / GYRO_LSB_PER_DPS,
+                toInt16(raw + 10) / GYRO_LSB_PER_DPS,
+                toInt16(raw + 12) / GYRO_LSB_PER_DPS);
+}
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(SDA_PIN, SCL_PIN, I2C_CLOCK_HZ);
+  delay(1000);
+  connectImu();
+  nextSampleUs = micros();
+}
+
+void loop() {
+  if (imuAddress == 0) {
+    delay(RETRY_PERIOD_MS);
+    connectImu();
+    nextSampleUs = micros();
+    return;
+  }
+  if (static_cast<int32_t>(micros() - nextSampleUs) < 0) {
+    return;
+  }
+  nextSampleUs += SAMPLE_PERIOD_US;
+  printSample();
+}
