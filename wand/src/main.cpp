@@ -1,8 +1,8 @@
 #include <Arduino.h>
 #include <Wire.h>
 
-constexpr int SDA_PIN = 11;
-constexpr int SCL_PIN = 12;
+constexpr int SDA_PIN = IMU_SDA_PIN;
+constexpr int SCL_PIN = IMU_SCL_PIN;
 constexpr uint32_t I2C_CLOCK_HZ = 400000;
 
 constexpr uint8_t IMU_ADDRESSES[] = {0x68, 0x69};
