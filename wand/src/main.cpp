@@ -29,19 +29,42 @@ constexpr float GYRO_LSB_PER_DPS = 65.5f;
 constexpr uint32_t SAMPLE_PERIOD_US = 10000;
 constexpr uint32_t RETRY_PERIOD_MS = 1000;
 constexpr uint32_t HEARTBEAT_PERIOD_MS = 1000;
-constexpr uint8_t NO_GESTURE = 0;
+constexpr int BUTTON_PIN_NUMBER = BUTTON_PIN;
+constexpr uint32_t DEBOUNCE_MS = 30;
+constexpr uint8_t HEARTBEAT_COPIES = 1;
+constexpr uint8_t GESTURE_COPIES = 3;
 
 uint8_t imuAddress = 0;
 uint32_t nextSampleUs = 0;
 uint32_t nextHeartbeatMs = 0;
+uint32_t nextRetryMs = 0;
+bool buttonPressed = false;
+uint32_t lastButtonChangeMs = 0;
 
 void sendHeartbeatIfDue() {
   if (static_cast<int32_t>(millis() - nextHeartbeatMs) < 0) {
     return;
   }
   nextHeartbeatMs = millis() + HEARTBEAT_PERIOD_MS;
-  if (!sendLinkPacket(LINK_HEARTBEAT, NO_GESTURE)) {
+  if (!sendLinkPacket(LINK_HEARTBEAT, GESTURE_NONE, HEARTBEAT_COPIES)) {
     Serial.println("# heartbeat send failed");
+  }
+}
+
+void sendGestureOnButtonPress() {
+  bool pressed = digitalRead(BUTTON_PIN_NUMBER) == LOW;
+  if (pressed == buttonPressed || millis() - lastButtonChangeMs < DEBOUNCE_MS) {
+    return;
+  }
+  buttonPressed = pressed;
+  lastButtonChangeMs = millis();
+  if (!pressed) {
+    return;
+  }
+  if (sendLinkPacket(LINK_GESTURE, GESTURE_TOGGLE_LIGHT, GESTURE_COPIES)) {
+    Serial.println("# gesture toggle_light sent");
+  } else {
+    Serial.println("# gesture send failed");
   }
 }
 
@@ -105,7 +128,6 @@ bool configureImu() {
 }
 
 bool connectImu() {
-  listI2cDevices();
   imuAddress = findImu();
   if (imuAddress == 0) {
     Serial.println("# imu not found at 0x68 or 0x69");
@@ -141,8 +163,20 @@ void printSample() {
                 toInt16(raw + 12) / GYRO_LSB_PER_DPS);
 }
 
+void retryImuIfDue() {
+  if (static_cast<int32_t>(millis() - nextRetryMs) < 0) {
+    return;
+  }
+  nextRetryMs = millis() + RETRY_PERIOD_MS;
+  if (connectImu()) {
+    nextSampleUs = micros();
+  }
+}
+
 void setup() {
   Serial.begin(115200);
+  Serial.setTxTimeoutMs(0);
+  pinMode(BUTTON_PIN_NUMBER, INPUT_PULLUP);
   Wire.begin(SDA_PIN, SCL_PIN, I2C_CLOCK_HZ);
   delay(1000);
   if (startRadio()) {
@@ -150,16 +184,14 @@ void setup() {
   } else {
     Serial.println("# radio start failed");
   }
-  connectImu();
-  nextSampleUs = micros();
+  listI2cDevices();
 }
 
 void loop() {
   sendHeartbeatIfDue();
+  sendGestureOnButtonPress();
   if (imuAddress == 0) {
-    delay(RETRY_PERIOD_MS);
-    connectImu();
-    nextSampleUs = micros();
+    retryImuIfDue();
     return;
   }
   if (static_cast<int32_t>(micros() - nextSampleUs) < 0) {

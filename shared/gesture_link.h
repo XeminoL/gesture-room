@@ -10,6 +10,11 @@ enum LinkKind : uint8_t {
   LINK_GESTURE = 1,
 };
 
+enum Gesture : uint8_t {
+  GESTURE_NONE = 0,
+  GESTURE_TOGGLE_LIGHT = 1,
+};
+
 struct __attribute__((packed)) LinkPacket {
   uint32_t magic;
   uint8_t kind;

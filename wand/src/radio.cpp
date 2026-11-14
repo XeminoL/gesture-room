@@ -7,6 +7,7 @@
 #include "gesture_link.h"
 
 constexpr uint8_t BROADCAST_ADDRESS[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+constexpr uint32_t COPY_GAP_MS = 3;
 
 uint32_t nextSequence = 0;
 
@@ -26,7 +27,16 @@ bool startRadio() {
   return esp_now_add_peer(&peer) == ESP_OK;
 }
 
-bool sendLinkPacket(uint8_t kind, uint8_t gesture) {
+bool sendLinkPacket(uint8_t kind, uint8_t gesture, uint8_t copies) {
   LinkPacket packet = {LINK_MAGIC, kind, gesture, nextSequence++};
-  return esp_now_send(BROADCAST_ADDRESS, reinterpret_cast<const uint8_t *>(&packet), sizeof(packet)) == ESP_OK;
+  bool anySent = false;
+  for (uint8_t copy = 0; copy < copies; copy++) {
+    if (copy > 0) {
+      delay(COPY_GAP_MS);
+    }
+    if (esp_now_send(BROADCAST_ADDRESS, reinterpret_cast<const uint8_t *>(&packet), sizeof(packet)) == ESP_OK) {
+      anySent = true;
+    }
+  }
+  return anySent;
 }

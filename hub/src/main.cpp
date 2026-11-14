@@ -7,6 +7,7 @@
 
 constexpr size_t QUEUE_LENGTH = 16;
 constexpr size_t MAC_LENGTH = 6;
+constexpr int LIGHT_PIN = 48;
 
 struct ReceivedPacket {
   uint8_t sender[MAC_LENGTH];
@@ -18,6 +19,7 @@ QueueHandle_t receivedPackets;
 bool hasLastSequence = false;
 uint32_t lastSequence = 0;
 uint32_t missedPackets = 0;
+bool lightOn = false;
 
 void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int length) {
   if (length != sizeof(LinkPacket)) {
@@ -55,6 +57,10 @@ const char *kindName(uint8_t kind) {
   }
 }
 
+bool isDuplicate(uint32_t sequence) {
+  return hasLastSequence && sequence == lastSequence;
+}
+
 void countMissed(uint32_t sequence) {
   if (hasLastSequence && sequence > lastSequence + 1) {
     missedPackets += sequence - lastSequence - 1;
@@ -74,8 +80,20 @@ void printPacket(const ReceivedPacket &received) {
                 missedPackets);
 }
 
+void applyGesture(uint8_t gesture) {
+  if (gesture != GESTURE_TOGGLE_LIGHT) {
+    return;
+  }
+  lightOn = !lightOn;
+  digitalWrite(LIGHT_PIN, lightOn ? HIGH : LOW);
+  Serial.printf("# light %s\n", lightOn ? "on" : "off");
+}
+
 void setup() {
   Serial.begin(115200);
+  Serial.setTxTimeoutMs(0);
+  pinMode(LIGHT_PIN, OUTPUT);
+  digitalWrite(LIGHT_PIN, LOW);
   delay(1000);
   receivedPackets = xQueueCreate(QUEUE_LENGTH, sizeof(ReceivedPacket));
   if (startRadio()) {
@@ -88,8 +106,14 @@ void setup() {
 void loop() {
   ReceivedPacket received;
   while (xQueueReceive(receivedPackets, &received, 0) == pdTRUE) {
+    if (isDuplicate(received.packet.sequence)) {
+      continue;
+    }
     countMissed(received.packet.sequence);
     printPacket(received);
+    if (received.packet.kind == LINK_GESTURE) {
+      applyGesture(received.packet.gesture);
+    }
   }
   delay(10);
 }
