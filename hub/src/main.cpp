@@ -4,7 +4,8 @@
 #include <esp_wifi.h>
 
 #include "gesture_link.h"
-#include "wifi_secrets.h"
+#include "ota.h"
+#include "secrets.h"
 
 constexpr uint32_t WIFI_CONNECT_TIMEOUT_MS = 15000;
 constexpr uint32_t WIFI_POLL_MS = 100;
@@ -120,9 +121,13 @@ void setup() {
   } else {
     Serial.println("# radio start failed");
   }
+  if (WiFi.status() == WL_CONNECTED) {
+    reportFirmware();
+  }
 }
 
 void loop() {
+  checkFirmwareIfDue();
   ReceivedPacket received;
   while (xQueueReceive(receivedPackets, &received, 0) == pdTRUE) {
     if (isDuplicate(received.packet.sequence)) {

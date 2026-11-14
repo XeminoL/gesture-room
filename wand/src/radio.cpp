@@ -5,7 +5,7 @@
 #include <esp_wifi.h>
 
 #include "gesture_link.h"
-#include "wifi_secrets.h"
+#include "secrets.h"
 
 constexpr uint8_t BROADCAST_ADDRESS[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 constexpr uint32_t COPY_GAP_MS = 3;

@@ -3,4 +3,4 @@
 __pycache__/
 *.pyc
 .env
-shared/wifi_secrets.h
+shared/secrets.h
