@@ -26,6 +26,8 @@ constexpr uint8_t ACCEL_RANGE_8_G = 0x10;
 constexpr float ACCEL_LSB_PER_G = 4096.0f;
 constexpr float GYRO_LSB_PER_DPS = 65.5f;
 
+constexpr char STREAM_TOGGLE_COMMAND = 's';
+constexpr char CSV_HEADER[] = "t_ms,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps";
 constexpr uint32_t SAMPLE_PERIOD_US = 10000;
 constexpr uint32_t RETRY_PERIOD_MS = 1000;
 constexpr uint32_t HEARTBEAT_PERIOD_MS = 1000;
@@ -39,6 +41,7 @@ uint32_t nextSampleUs = 0;
 uint32_t nextHeartbeatMs = 0;
 uint32_t nextRetryMs = 0;
 bool buttonPressed = false;
+bool streaming = false;
 uint32_t lastButtonChangeMs = 0;
 
 void sendHeartbeatIfDue() {
@@ -138,19 +141,35 @@ bool connectImu() {
     imuAddress = 0;
     return false;
   }
-  Serial.println("t_ms,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps");
+  Serial.printf("# imu ready at 0x%02X, send '%c' to toggle streaming\n", imuAddress, STREAM_TOGGLE_COMMAND);
   return true;
+}
+
+void handleSerialCommands() {
+  while (Serial.available() > 0) {
+    if (Serial.read() != STREAM_TOGGLE_COMMAND) {
+      continue;
+    }
+    streaming = !streaming;
+    Serial.printf("# streaming %s\n", streaming ? "on" : "off");
+    if (streaming) {
+      Serial.println(CSV_HEADER);
+    }
+  }
 }
 
 int16_t toInt16(const uint8_t *bytes) {
   return static_cast<int16_t>((bytes[0] << 8) | bytes[1]);
 }
 
-void printSample() {
+void sampleImu() {
   uint8_t raw[14];
   if (!readRegisters(REG_ACCEL_XOUT_H, raw, sizeof(raw))) {
     Serial.println("# imu read failed");
     imuAddress = 0;
+    return;
+  }
+  if (!streaming) {
     return;
   }
   Serial.printf("%lu,%.3f,%.3f,%.3f,%.2f,%.2f,%.2f\n",
@@ -175,7 +194,6 @@ void retryImuIfDue() {
 
 void setup() {
   Serial.begin(115200);
-  Serial.setTxTimeoutMs(0);
   pinMode(BUTTON_PIN_NUMBER, INPUT_PULLUP);
   Wire.begin(SDA_PIN, SCL_PIN, I2C_CLOCK_HZ);
   delay(1000);
@@ -190,6 +208,7 @@ void setup() {
 void loop() {
   sendHeartbeatIfDue();
   sendGestureOnButtonPress();
+  handleSerialCommands();
   if (imuAddress == 0) {
     retryImuIfDue();
     return;
@@ -198,5 +217,5 @@ void loop() {
     return;
   }
   nextSampleUs += SAMPLE_PERIOD_US;
-  printSample();
+  sampleImu();
 }
