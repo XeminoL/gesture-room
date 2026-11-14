@@ -1,5 +1,9 @@
 #include <Arduino.h>
+#include <WiFi.h>
 #include <Wire.h>
+
+#include "gesture_link.h"
+#include "radio.h"
 
 constexpr int SDA_PIN = IMU_SDA_PIN;
 constexpr int SCL_PIN = IMU_SCL_PIN;
@@ -24,9 +28,22 @@ constexpr float GYRO_LSB_PER_DPS = 65.5f;
 
 constexpr uint32_t SAMPLE_PERIOD_US = 10000;
 constexpr uint32_t RETRY_PERIOD_MS = 1000;
+constexpr uint32_t HEARTBEAT_PERIOD_MS = 1000;
+constexpr uint8_t NO_GESTURE = 0;
 
 uint8_t imuAddress = 0;
 uint32_t nextSampleUs = 0;
+uint32_t nextHeartbeatMs = 0;
+
+void sendHeartbeatIfDue() {
+  if (static_cast<int32_t>(millis() - nextHeartbeatMs) < 0) {
+    return;
+  }
+  nextHeartbeatMs = millis() + HEARTBEAT_PERIOD_MS;
+  if (!sendLinkPacket(LINK_HEARTBEAT, NO_GESTURE)) {
+    Serial.println("# heartbeat send failed");
+  }
+}
 
 bool writeRegister(uint8_t reg, uint8_t value) {
   Wire.beginTransmission(imuAddress);
@@ -128,11 +145,17 @@ void setup() {
   Serial.begin(115200);
   Wire.begin(SDA_PIN, SCL_PIN, I2C_CLOCK_HZ);
   delay(1000);
+  if (startRadio()) {
+    Serial.printf("# wand mac %s, channel %u\n", WiFi.macAddress().c_str(), LINK_CHANNEL);
+  } else {
+    Serial.println("# radio start failed");
+  }
   connectImu();
   nextSampleUs = micros();
 }
 
 void loop() {
+  sendHeartbeatIfDue();
   if (imuAddress == 0) {
     delay(RETRY_PERIOD_MS);
     connectImu();
