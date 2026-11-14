@@ -4,7 +4,10 @@
 #include <esp_wifi.h>
 
 #include "gesture_link.h"
+#include "wifi_secrets.h"
 
+constexpr uint32_t WIFI_CONNECT_TIMEOUT_MS = 15000;
+constexpr uint32_t WIFI_POLL_MS = 100;
 constexpr size_t QUEUE_LENGTH = 16;
 constexpr size_t MAC_LENGTH = 6;
 constexpr int LIGHT_PIN = 48;
@@ -35,10 +38,26 @@ void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int length)
   xQueueSend(receivedPackets, &received, 0);
 }
 
-bool startRadio() {
+bool connectWifi() {
   WiFi.mode(WIFI_STA);
-  if (esp_wifi_set_channel(LINK_CHANNEL, WIFI_SECOND_CHAN_NONE) != ESP_OK) {
-    return false;
+  WiFi.setSleep(false);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  uint32_t startMs = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - startMs < WIFI_CONNECT_TIMEOUT_MS) {
+    delay(WIFI_POLL_MS);
+  }
+  return WiFi.status() == WL_CONNECTED;
+}
+
+bool startRadio() {
+  if (connectWifi()) {
+    Serial.printf("# wifi %s, ip %s\n", WIFI_SSID, WiFi.localIP().toString().c_str());
+  } else {
+    Serial.printf("# wifi %s failed, using channel %u\n", WIFI_SSID, LINK_FALLBACK_CHANNEL);
+    WiFi.disconnect();
+    if (esp_wifi_set_channel(LINK_FALLBACK_CHANNEL, WIFI_SECOND_CHAN_NONE) != ESP_OK) {
+      return false;
+    }
   }
   if (esp_now_init() != ESP_OK) {
     return false;
@@ -97,7 +116,7 @@ void setup() {
   delay(1000);
   receivedPackets = xQueueCreate(QUEUE_LENGTH, sizeof(ReceivedPacket));
   if (startRadio()) {
-    Serial.printf("# hub mac %s, channel %u\n", WiFi.macAddress().c_str(), LINK_CHANNEL);
+    Serial.printf("# hub mac %s, channel %ld\n", WiFi.macAddress().c_str(), static_cast<long>(WiFi.channel()));
   } else {
     Serial.println("# radio start failed");
   }

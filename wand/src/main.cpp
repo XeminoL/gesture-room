@@ -180,7 +180,7 @@ void setup() {
   Wire.begin(SDA_PIN, SCL_PIN, I2C_CLOCK_HZ);
   delay(1000);
   if (startRadio()) {
-    Serial.printf("# wand mac %s, channel %u\n", WiFi.macAddress().c_str(), LINK_CHANNEL);
+    Serial.printf("# wand mac %s, channel %u\n", WiFi.macAddress().c_str(), radioChannel());
   } else {
     Serial.println("# radio start failed");
   }

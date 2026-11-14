@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 constexpr uint32_t LINK_MAGIC = 0x47524D31;
-constexpr uint8_t LINK_CHANNEL = 1;
+constexpr uint8_t LINK_FALLBACK_CHANNEL = 1;
 
 enum LinkKind : uint8_t {
   LINK_HEARTBEAT = 0,
