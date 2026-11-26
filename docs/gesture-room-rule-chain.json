@@ -60,7 +60,7 @@
         "configurationVersion": 0,
         "configuration": {
           "scriptLang": "JS",
-          "jsScript": "return msgType === \"POST_TELEMETRY_REQUEST\" &&\n    metadata.deviceName === \"Gesture Room Simulator\" &&\n    msg.simulated === true &&\n    typeof msg.temperature === \"number\" &&\n    msg.temperature >= 30 && msg.fanLevel === 0;",
+          "jsScript": "var data = msg.values || msg;\nreturn msgType === \"POST_TELEMETRY_REQUEST\" &&\n    metadata.deviceName === \"Gesture Room Simulator\" &&\n    data.simulated === true &&\n    typeof data.temperature === \"number\" &&\n    data.temperature >= 30 && data.fanLevel === 0;",
           "tbelScript": "return false;"
         },
         "additionalInfo": {

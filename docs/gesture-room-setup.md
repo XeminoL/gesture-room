@@ -82,7 +82,7 @@ Mở hai cửa sổ PowerShell ở thư mục gốc của repo:
 
 ```powershell
 # Cửa sổ 1: giao diện mô phỏng trên laptop
-python tools/room_demo.py
+python tools/room_demo.py --cloud-rules
 
 # Cửa sổ 2: kết nối thiết bị mô phỏng với CoreIOT qua HTTPS
 python tools/coreiot_http_demo.py
@@ -90,8 +90,8 @@ python tools/coreiot_http_demo.py
 
 Trong CoreIOT, vào **Devices → Gesture Room Simulator → Copy access token**. Dán token vào cửa sổ 2 khi dòng `Gesture Room Simulator access token:` xuất hiện; PowerShell sẽ không hiện ký tự đã nhập. Giữ cửa sổ 2 mở để nhận điều khiển từ xa. Không gửi token vào chat hay chụp màn hình có token.
 
-Trên giao diện laptop, bấm **26 °C** để gửi nhiệt độ và độ ẩm. Mở lại dashboard CoreIOT để thấy các thẻ được điền; bấm **32 °C** để thử cảnh báo ngưỡng 30 °C. Bấm điều khiển đèn và quạt trên dashboard khi cửa sổ 2 còn chạy, rồi xem lịch sử ở laptop. Cửa sổ 2 in thông báo nhận RPC và các sự kiện đã gửi, không in token. Có thể gửi một trạng thái rồi thoát bằng `python tools/coreiot_http_demo.py --once`, nhưng chế độ này không nhận điều khiển từ xa.
+Trên giao diện laptop, bấm **26 °C**, rồi **Đặt lại đèn và quạt** để quạt ở mức 0. Bấm **32 °C**. Khi Rule Chain chạy, lịch sử phải có dòng `Laptop / Cập nhật môi trường` ở 32 °C, quạt 0, tiếp theo là `CoreIOT / Bật quạt tự động`, quạt số 1. Dashboard sẽ cập nhật `fanLevel = 1`. Bấm **26 °C** để kiểm tra cảnh báo tự xóa. Bạn cũng có thể bấm điều khiển đèn và quạt trên dashboard khi cửa sổ 2 còn chạy, rồi xem lịch sử ở laptop. Cửa sổ 2 in thông báo nhận RPC và các sự kiện đã gửi, không in token. Có thể gửi một trạng thái rồi thoát bằng `python tools/coreiot_http_demo.py --once`, nhưng chế độ này không nhận điều khiển từ xa.
 
-Chế độ HTTPS này là **demo thiết bị mô phỏng trực tiếp** cho dashboard và RPC. Phần **MQTT Gateway API T15** và **Rule Chain tự động bật quạt trên CoreIOT T12** vẫn cần kiểm tra riêng khi MQTT/TLS hoạt động hoặc khi quy tắc được nhập và gán vào hồ sơ thiết bị. Giao diện laptop mặc định vẫn tự bật quạt số 1 khi mô phỏng nhiệt độ cao.
+Chế độ HTTPS này là **demo thiết bị mô phỏng trực tiếp** cho dashboard và RPC. Rule Chain **Gesture Room - Tự động bật quạt** đã được nhập và gán làm Default rule chain của hồ sơ **Gesture Room Simulation**. Chế độ `--cloud-rules` tắt việc tự bật quạt trong ứng dụng laptop, nên dòng `CoreIOT / Bật quạt tự động` chứng minh lệnh từ CoreIOT. Đã thử thành công với HTTPS ngày 26/11/2026. Phần **MQTT Gateway API T15** và relay thật vẫn cần thử riêng khi có phần cứng.
 
 [CoreIOT kết nối và gửi dữ liệu](https://coreiot.io/docs/ket-noi-va-gui-du-lieu/) · [ThingsBoard HTTP telemetry](https://thingsboard.io/docs/reference/http-api/telemetry/) · [ThingsBoard HTTP RPC](https://thingsboard.io/docs/reference/http-api/rpc/)
