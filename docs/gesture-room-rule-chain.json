@@ -1,0 +1,134 @@
+{
+  "ruleChain": {
+    "name": "Gesture Room - Tự động bật quạt",
+    "type": "CORE",
+    "root": false,
+    "debugMode": false,
+    "additionalInfo": {
+      "description": "Chỉ áp dụng cho thiết bị mô phỏng. Cập nhật cảnh báo, lưu telemetry và gửi RPC bật quạt khi từ 30 °C."
+    }
+  },
+  "metadata": {
+    "firstNodeIndex": 0,
+    "nodes": [
+      {
+        "type": "org.thingsboard.rule.engine.profile.TbDeviceProfileNode",
+        "name": "Cảnh báo theo hồ sơ",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "persistAlarmRulesState": false,
+          "fetchAlarmRulesStateOnStart": false
+        },
+        "additionalInfo": {
+          "layoutX": 230,
+          "layoutY": 175
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbMsgTypeSwitchNode",
+        "name": "Phân loại bản tin",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {},
+        "additionalInfo": {
+          "layoutX": 470,
+          "layoutY": 175
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Lưu telemetry",
+        "debugMode": false,
+        "configurationVersion": 1,
+        "configuration": {
+          "defaultTTL": 0,
+          "useServerTs": false,
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          }
+        },
+        "additionalInfo": {
+          "layoutX": 730,
+          "layoutY": 95
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Mô phỏng ≥ 30 °C và quạt đang tắt",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return msgType === \"POST_TELEMETRY_REQUEST\" &&\n    metadata.deviceName === \"Gesture Room Simulator\" &&\n    msg.simulated === true &&\n    typeof msg.temperature === \"number\" &&\n    msg.temperature >= 30 && msg.fanLevel === 0;",
+          "tbelScript": "return false;"
+        },
+        "additionalInfo": {
+          "layoutX": 730,
+          "layoutY": 195
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Tạo lệnh ensureFanOn",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return {\n    msg: {method: \"ensureFanOn\", params: {}},\n    metadata: {oneway: \"true\", deviceName: metadata.deviceName},\n    msgType: \"RPC_CALL_FROM_SERVER_TO_DEVICE\"\n};",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "layoutX": 990,
+          "layoutY": 195
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.rpc.TbSendRPCRequestNode",
+        "name": "Gửi RPC đến Simulator",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "timeoutInSeconds": 15
+        },
+        "additionalInfo": {
+          "layoutX": 1250,
+          "layoutY": 255
+        }
+      }
+    ],
+    "connections": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 2,
+        "type": "Post telemetry"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 3,
+        "type": "Post telemetry"
+      },
+      {
+        "fromIndex": 3,
+        "toIndex": 4,
+        "type": "True"
+      },
+      {
+        "fromIndex": 4,
+        "toIndex": 5,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 5,
+        "type": "RPC Request to Device"
+      }
+    ],
+    "ruleChainConnections": null
+  }
+}
