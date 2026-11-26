@@ -12,6 +12,9 @@ constexpr uint32_t WIFI_POLL_MS = 100;
 constexpr size_t QUEUE_LENGTH = 128;
 constexpr size_t MAC_LENGTH = 6;
 constexpr int LIGHT_PIN = 48;
+constexpr char SAMPLES_ON_COMMAND = 'r';
+constexpr char SAMPLES_OFF_COMMAND = 'x';
+constexpr size_t SAMPLE_LINE_LENGTH = 80;
 
 struct ReceivedPacket {
   uint8_t sender[MAC_LENGTH];
@@ -25,6 +28,7 @@ bool hasLastSequence = false;
 uint32_t lastSequence = 0;
 uint32_t missedPackets = 0;
 bool lightOn = false;
+bool samplesRequested = false;
 
 void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int length) {
   if (length != sizeof(LinkPacket) && length != sizeof(SamplePacket)) {
@@ -106,23 +110,67 @@ void printLinkPacket(const ReceivedPacket &received, const LinkPacket &packet) {
                 missedPackets);
 }
 
+// samples only go out while a recorder asked for them and USB has room
 void printSamplePacket(const SamplePacket &packet) {
+  if (!samplesRequested) {
+    return;
+  }
   int16_t v[SAMPLE_AXES];
   memcpy(v, packet.values, sizeof(v));
-  Serial.printf("sample,%u,%lu,%.3f,%.3f,%.3f,%.1f,%.1f,%.1f\n",
-                packet.segment,
-                packet.sequence,
-                v[0] / SAMPLE_ACCEL_SCALE, v[1] / SAMPLE_ACCEL_SCALE, v[2] / SAMPLE_ACCEL_SCALE,
-                v[3] / SAMPLE_GYRO_SCALE, v[4] / SAMPLE_GYRO_SCALE, v[5] / SAMPLE_GYRO_SCALE);
+  char line[SAMPLE_LINE_LENGTH];
+  int length = snprintf(line, sizeof(line), "sample,%u,%lu,%.3f,%.3f,%.3f,%.1f,%.1f,%.1f\n",
+                        packet.segment,
+                        packet.sequence,
+                        v[0] / SAMPLE_ACCEL_SCALE, v[1] / SAMPLE_ACCEL_SCALE, v[2] / SAMPLE_ACCEL_SCALE,
+                        v[3] / SAMPLE_GYRO_SCALE, v[4] / SAMPLE_GYRO_SCALE, v[5] / SAMPLE_GYRO_SCALE);
+  if (length > 0 && Serial.availableForWrite() >= length) {
+    Serial.write(line, length);
+  }
+}
+
+void handleSerialCommands() {
+  while (Serial.available() > 0) {
+    char command = Serial.read();
+    if (command == SAMPLES_ON_COMMAND) {
+      samplesRequested = true;
+    } else if (command == SAMPLES_OFF_COMMAND) {
+      samplesRequested = false;
+    }
+  }
+}
+
+const char *gestureName(uint8_t gesture) {
+  switch (gesture) {
+    case GESTURE_TOGGLE_LIGHT:
+      return "toggle";
+    case GESTURE_UP:
+      return "up";
+    case GESTURE_DOWN:
+      return "down";
+    case GESTURE_LEFT:
+      return "left";
+    case GESTURE_RIGHT:
+      return "right";
+    default:
+      return "none";
+  }
+}
+
+void setLight(bool on) {
+  lightOn = on;
+  digitalWrite(LIGHT_PIN, lightOn ? HIGH : LOW);
+  Serial.printf("# light %s\n", lightOn ? "on" : "off");
 }
 
 void applyGesture(uint8_t gesture) {
-  if (gesture != GESTURE_TOGGLE_LIGHT) {
-    return;
+  Serial.printf("# gesture %s\n", gestureName(gesture));
+  if (gesture == GESTURE_TOGGLE_LIGHT) {
+    setLight(!lightOn);
+  } else if (gesture == GESTURE_UP) {
+    setLight(true);
+  } else if (gesture == GESTURE_DOWN) {
+    setLight(false);
   }
-  lightOn = !lightOn;
-  digitalWrite(LIGHT_PIN, lightOn ? HIGH : LOW);
-  Serial.printf("# light %s\n", lightOn ? "on" : "off");
 }
 
 void handlePacket(const ReceivedPacket &received) {
@@ -164,6 +212,7 @@ void setup() {
 
 void loop() {
   checkFirmwareIfDue();
+  handleSerialCommands();
   ReceivedPacket received;
   while (xQueueReceive(receivedPackets, &received, 0) == pdTRUE) {
     handlePacket(received);

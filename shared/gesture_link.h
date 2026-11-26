@@ -17,6 +17,10 @@ enum LinkKind : uint8_t {
 enum Gesture : uint8_t {
   GESTURE_NONE = 0,
   GESTURE_TOGGLE_LIGHT = 1,
+  GESTURE_UP = 2,
+  GESTURE_DOWN = 3,
+  GESTURE_LEFT = 4,
+  GESTURE_RIGHT = 5,
 };
 
 struct __attribute__((packed)) LinkPacket {

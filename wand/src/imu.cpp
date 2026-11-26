@@ -3,9 +3,14 @@
 #include <Arduino.h>
 #include <Wire.h>
 
+#include "log.h"
+
 constexpr int SDA_PIN = IMU_SDA_PIN;
 constexpr int SCL_PIN = IMU_SCL_PIN;
 constexpr uint32_t I2C_CLOCK_HZ = 400000;
+constexpr uint16_t I2C_TIMEOUT_MS = 20;
+constexpr int RECOVERY_PULSES = 9;
+constexpr uint32_t RECOVERY_HALF_PERIOD_US = 5;
 
 constexpr uint8_t IMU_ADDRESSES[] = {0x68, 0x69};
 constexpr uint8_t REG_SMPLRT_DIV = 0x19;
@@ -61,8 +66,35 @@ int16_t toInt16(const uint8_t *bytes) {
   return static_cast<int16_t>((bytes[0] << 8) | bytes[1]);
 }
 
+// a reset mid-transfer leaves the IMU holding SDA low; clock it free
+void releaseStuckBus() {
+  pinMode(SDA_PIN, INPUT_PULLUP);
+  pinMode(SCL_PIN, OUTPUT_OPEN_DRAIN);
+  digitalWrite(SCL_PIN, HIGH);
+  for (int pulse = 0; pulse < RECOVERY_PULSES && digitalRead(SDA_PIN) == LOW; pulse++) {
+    digitalWrite(SCL_PIN, LOW);
+    delayMicroseconds(RECOVERY_HALF_PERIOD_US);
+    digitalWrite(SCL_PIN, HIGH);
+    delayMicroseconds(RECOVERY_HALF_PERIOD_US);
+  }
+  pinMode(SDA_PIN, OUTPUT_OPEN_DRAIN);
+  digitalWrite(SDA_PIN, LOW);
+  delayMicroseconds(RECOVERY_HALF_PERIOD_US);
+  digitalWrite(SCL_PIN, HIGH);
+  delayMicroseconds(RECOVERY_HALF_PERIOD_US);
+  digitalWrite(SDA_PIN, HIGH);
+  delayMicroseconds(RECOVERY_HALF_PERIOD_US);
+}
+
 void beginImuBus() {
+  releaseStuckBus();
   Wire.begin(SDA_PIN, SCL_PIN, I2C_CLOCK_HZ);
+  Wire.setTimeOut(I2C_TIMEOUT_MS);
+}
+
+void restartImuBus() {
+  Wire.end();
+  beginImuBus();
 }
 
 void listI2cDevices() {
@@ -95,7 +127,7 @@ bool configureImu() {
   delay(100);
   uint8_t whoAmI = 0;
   readRegisters(REG_WHO_AM_I, &whoAmI, 1);
-  Serial.printf("# imu at 0x%02X, who_am_i 0x%02X\n", imuAddress, whoAmI);
+  logWithoutBlocking("# imu at 0x%02X, who_am_i 0x%02X\n", imuAddress, whoAmI);
   return writeRegister(REG_CONFIG, DLPF_44_HZ) &&
          writeRegister(REG_SMPLRT_DIV, SAMPLE_DIV_100_HZ) &&
          writeRegister(REG_GYRO_CONFIG, GYRO_RANGE_2000_DPS) &&
@@ -105,11 +137,15 @@ bool configureImu() {
 bool connectImu() {
   imuAddress = findImu();
   if (imuAddress == 0) {
-    Serial.println("# imu not found at 0x68 or 0x69");
+    restartImuBus();
+    imuAddress = findImu();
+  }
+  if (imuAddress == 0) {
+    logWithoutBlocking("# imu not found at 0x68 or 0x69\n");
     return false;
   }
   if (!configureImu()) {
-    Serial.println("# imu configuration failed");
+    logWithoutBlocking("# imu configuration failed\n");
     imuAddress = 0;
     return false;
   }
@@ -123,7 +159,7 @@ bool imuConnected() {
 bool readRaw(ImuSample &sample) {
   uint8_t raw[RAW_LENGTH];
   if (!readRegisters(REG_ACCEL_XOUT_H, raw, sizeof(raw))) {
-    Serial.println("# imu read failed");
+    logWithoutBlocking("# imu read failed\n");
     imuAddress = 0;
     return false;
   }
@@ -167,13 +203,13 @@ bool calibrateGyro() {
   }
   for (int axis = 0; axis < AXES; axis++) {
     if (high[axis] - low[axis] > STILL_LIMIT_DPS) {
-      Serial.println("# calibration skipped, keep the wand still and send 'c'");
+      logWithoutBlocking("# calibration skipped, keep the wand still and send 'c'\n");
       return false;
     }
   }
   gyroBiasX = sum[0] / CALIBRATION_SAMPLES;
   gyroBiasY = sum[1] / CALIBRATION_SAMPLES;
   gyroBiasZ = sum[2] / CALIBRATION_SAMPLES;
-  Serial.printf("# gyro bias %.2f %.2f %.2f dps\n", gyroBiasX, gyroBiasY, gyroBiasZ);
+  logWithoutBlocking("# gyro bias %.2f %.2f %.2f dps\n", gyroBiasX, gyroBiasY, gyroBiasZ);
   return true;
 }

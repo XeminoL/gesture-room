@@ -1,28 +1,30 @@
 #include <Arduino.h>
 #include <WiFi.h>
 
+#include "classifier.h"
 #include "gesture_link.h"
 #include "imu.h"
+#include "log.h"
 #include "radio.h"
+#include "segmenter.h"
 
 constexpr char STREAM_TOGGLE_COMMAND = 's';
 constexpr char CALIBRATE_COMMAND = 'c';
-constexpr char CSV_HEADER[] = "t_ms,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps,button";
+constexpr char CSV_HEADER[] = "t_ms,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps";
 constexpr uint32_t SAMPLE_PERIOD_US = 10000;
 constexpr uint32_t RETRY_PERIOD_MS = 1000;
 constexpr uint32_t HEARTBEAT_PERIOD_MS = 1000;
 constexpr uint32_t BOOT_DELAY_MS = 1000;
-constexpr int BUTTON_PIN_NUMBER = BUTTON_PIN;
-constexpr uint32_t DEBOUNCE_MS = 30;
 constexpr uint8_t HEARTBEAT_COPIES = 1;
+constexpr uint8_t GESTURE_COPIES = 3;
+constexpr uint8_t STREAM_SEGMENT = 0;
+constexpr float CONFIDENCE_THRESHOLD = 0.6f;
+constexpr int IDLE_LABEL = 0;
 
 uint32_t nextSampleUs = 0;
 uint32_t nextHeartbeatMs = 0;
 uint32_t nextRetryMs = 0;
-bool buttonPressed = false;
-uint32_t lastButtonChangeMs = 0;
 bool streaming = false;
-uint8_t segment = 0;
 
 void sendHeartbeatIfDue() {
   if (static_cast<int32_t>(millis() - nextHeartbeatMs) < 0) {
@@ -30,32 +32,32 @@ void sendHeartbeatIfDue() {
   }
   nextHeartbeatMs = millis() + HEARTBEAT_PERIOD_MS;
   if (!sendLinkPacket(LINK_HEARTBEAT, GESTURE_NONE, HEARTBEAT_COPIES)) {
-    Serial.println("# heartbeat send failed");
+    logWithoutBlocking("# heartbeat send failed\n");
   }
 }
 
-void updateButton() {
-  bool pressed = digitalRead(BUTTON_PIN_NUMBER) == LOW;
-  if (pressed == buttonPressed || millis() - lastButtonChangeMs < DEBOUNCE_MS) {
+void classifyMotion() {
+  uint32_t startUs = micros();
+  Classification result = classifyGesture();
+  uint32_t elapsedUs = micros() - startUs;
+  logWithoutBlocking("# gesture %s %.2f (%u samples, %lu us)\n", gestureLabelName(result.label), result.confidence,
+                     static_cast<unsigned>(gestureSampleCount()), elapsedUs);
+  if (result.label == IDLE_LABEL || result.confidence < CONFIDENCE_THRESHOLD) {
     return;
   }
-  buttonPressed = pressed;
-  lastButtonChangeMs = millis();
-  if (pressed) {
-    segment++;
+  uint8_t gesture = static_cast<uint8_t>(GESTURE_UP + result.label - 1);
+  if (!sendLinkPacket(LINK_GESTURE, gesture, GESTURE_COPIES)) {
+    logWithoutBlocking("# gesture send failed\n");
   }
 }
 
-void sendSample(const ImuSample &sample) {
-  int16_t values[SAMPLE_AXES] = {
-      static_cast<int16_t>(lroundf(sample.ax * SAMPLE_ACCEL_SCALE)),
-      static_cast<int16_t>(lroundf(sample.ay * SAMPLE_ACCEL_SCALE)),
-      static_cast<int16_t>(lroundf(sample.az * SAMPLE_ACCEL_SCALE)),
-      static_cast<int16_t>(lroundf(sample.gx * SAMPLE_GYRO_SCALE)),
-      static_cast<int16_t>(lroundf(sample.gy * SAMPLE_GYRO_SCALE)),
-      static_cast<int16_t>(lroundf(sample.gz * SAMPLE_GYRO_SCALE)),
-  };
-  sendSamplePacket(segment, values);
+void sendSample(const float values[CLASSIFIER_AXES]) {
+  int16_t packed[SAMPLE_AXES];
+  for (int axis = 0; axis < SAMPLE_AXES; axis++) {
+    float scale = axis < 3 ? SAMPLE_ACCEL_SCALE : SAMPLE_GYRO_SCALE;
+    packed[axis] = static_cast<int16_t>(lroundf(values[axis] * scale));
+  }
+  sendSamplePacket(STREAM_SEGMENT, packed);
 }
 
 void toggleStreaming() {
@@ -86,7 +88,8 @@ void retryImuIfDue() {
     return;
   }
   calibrateGyro();
-  Serial.printf("# imu ready, send '%c' to stream, '%c' to calibrate\n", STREAM_TOGGLE_COMMAND, CALIBRATE_COMMAND);
+  logWithoutBlocking("# imu ready, send '%c' to stream, '%c' to calibrate\n", STREAM_TOGGLE_COMMAND,
+                     CALIBRATE_COMMAND);
   nextSampleUs = micros();
 }
 
@@ -99,33 +102,31 @@ void sampleImuIfDue() {
   if (!readImu(sample)) {
     return;
   }
-  if (buttonPressed) {
-    sendSample(sample);
+  float values[CLASSIFIER_AXES] = {sample.ax, sample.ay, sample.az, sample.gx, sample.gy, sample.gz};
+  sendSample(values);
+  if (pushMotionSample(values)) {
+    classifyMotion();
   }
-  if (!streaming) {
-    return;
+  if (streaming) {
+    Serial.printf("%lu,%.3f,%.3f,%.3f,%.2f,%.2f,%.2f\n",
+                  millis(), sample.ax, sample.ay, sample.az, sample.gx, sample.gy, sample.gz);
   }
-  Serial.printf("%lu,%.3f,%.3f,%.3f,%.2f,%.2f,%.2f,%d\n",
-                millis(), sample.ax, sample.ay, sample.az, sample.gx, sample.gy, sample.gz,
-                buttonPressed ? 1 : 0);
 }
 
 void setup() {
   Serial.begin(115200);
-  pinMode(BUTTON_PIN_NUMBER, INPUT_PULLUP);
   beginImuBus();
   delay(BOOT_DELAY_MS);
   if (startRadio()) {
-    Serial.printf("# wand mac %s, channel %u\n", WiFi.macAddress().c_str(), radioChannel());
+    logWithoutBlocking("# wand mac %s, channel %u\n", WiFi.macAddress().c_str(), radioChannel());
   } else {
-    Serial.println("# radio start failed");
+    logWithoutBlocking("# radio start failed\n");
   }
   listI2cDevices();
 }
 
 void loop() {
   sendHeartbeatIfDue();
-  updateButton();
   handleSerialCommands();
   if (!imuConnected()) {
     retryImuIfDue();
