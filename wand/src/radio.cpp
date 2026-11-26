@@ -52,6 +52,12 @@ uint8_t radioChannel() {
   return WiFi.channel();
 }
 
+bool sendSamplePacket(uint8_t segment, const int16_t *values) {
+  SamplePacket packet = {LINK_MAGIC, LINK_SAMPLE, segment, nextSequence++, {}};
+  memcpy(packet.values, values, sizeof(packet.values));
+  return esp_now_send(BROADCAST_ADDRESS, reinterpret_cast<const uint8_t *>(&packet), sizeof(packet)) == ESP_OK;
+}
+
 bool sendLinkPacket(uint8_t kind, uint8_t gesture, uint8_t copies) {
   LinkPacket packet = {LINK_MAGIC, kind, gesture, nextSequence++};
   bool anySent = false;

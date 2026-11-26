@@ -9,14 +9,15 @@
 
 constexpr uint32_t WIFI_CONNECT_TIMEOUT_MS = 15000;
 constexpr uint32_t WIFI_POLL_MS = 100;
-constexpr size_t QUEUE_LENGTH = 16;
+constexpr size_t QUEUE_LENGTH = 128;
 constexpr size_t MAC_LENGTH = 6;
 constexpr int LIGHT_PIN = 48;
 
 struct ReceivedPacket {
   uint8_t sender[MAC_LENGTH];
   int rssi;
-  LinkPacket packet;
+  int length;
+  uint8_t data[sizeof(SamplePacket)];
 };
 
 QueueHandle_t receivedPackets;
@@ -26,14 +27,17 @@ uint32_t missedPackets = 0;
 bool lightOn = false;
 
 void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int length) {
-  if (length != sizeof(LinkPacket)) {
+  if (length != sizeof(LinkPacket) && length != sizeof(SamplePacket)) {
+    return;
+  }
+  uint32_t magic;
+  memcpy(&magic, data, sizeof(magic));
+  if (magic != LINK_MAGIC) {
     return;
   }
   ReceivedPacket received;
-  memcpy(&received.packet, data, sizeof(LinkPacket));
-  if (received.packet.magic != LINK_MAGIC) {
-    return;
-  }
+  received.length = length;
+  memcpy(received.data, data, length);
   memcpy(received.sender, info->src_addr, MAC_LENGTH);
   received.rssi = info->rx_ctrl->rssi;
   xQueueSend(receivedPackets, &received, 0);
@@ -72,6 +76,8 @@ const char *kindName(uint8_t kind) {
       return "heartbeat";
     case LINK_GESTURE:
       return "gesture";
+    case LINK_SAMPLE:
+      return "sample";
     default:
       return "unknown";
   }
@@ -89,15 +95,25 @@ void countMissed(uint32_t sequence) {
   lastSequence = sequence;
 }
 
-void printPacket(const ReceivedPacket &received) {
+void printLinkPacket(const ReceivedPacket &received, const LinkPacket &packet) {
   const uint8_t *mac = received.sender;
   Serial.printf("%s seq=%lu gesture=%u from=%02X:%02X:%02X:%02X:%02X:%02X rssi=%d missed=%lu\n",
-                kindName(received.packet.kind),
-                received.packet.sequence,
-                received.packet.gesture,
+                kindName(packet.kind),
+                packet.sequence,
+                packet.gesture,
                 mac[0], mac[1], mac[2], mac[3], mac[4], mac[5],
                 received.rssi,
                 missedPackets);
+}
+
+void printSamplePacket(const SamplePacket &packet) {
+  int16_t v[SAMPLE_AXES];
+  memcpy(v, packet.values, sizeof(v));
+  Serial.printf("sample,%u,%lu,%.3f,%.3f,%.3f,%.1f,%.1f,%.1f\n",
+                packet.segment,
+                packet.sequence,
+                v[0] / SAMPLE_ACCEL_SCALE, v[1] / SAMPLE_ACCEL_SCALE, v[2] / SAMPLE_ACCEL_SCALE,
+                v[3] / SAMPLE_GYRO_SCALE, v[4] / SAMPLE_GYRO_SCALE, v[5] / SAMPLE_GYRO_SCALE);
 }
 
 void applyGesture(uint8_t gesture) {
@@ -107,6 +123,26 @@ void applyGesture(uint8_t gesture) {
   lightOn = !lightOn;
   digitalWrite(LIGHT_PIN, lightOn ? HIGH : LOW);
   Serial.printf("# light %s\n", lightOn ? "on" : "off");
+}
+
+void handlePacket(const ReceivedPacket &received) {
+  if (received.length == sizeof(SamplePacket)) {
+    SamplePacket packet;
+    memcpy(&packet, received.data, sizeof(packet));
+    countMissed(packet.sequence);
+    printSamplePacket(packet);
+    return;
+  }
+  LinkPacket packet;
+  memcpy(&packet, received.data, sizeof(packet));
+  if (isDuplicate(packet.sequence)) {
+    return;
+  }
+  countMissed(packet.sequence);
+  printLinkPacket(received, packet);
+  if (packet.kind == LINK_GESTURE) {
+    applyGesture(packet.gesture);
+  }
 }
 
 void setup() {
@@ -130,14 +166,7 @@ void loop() {
   checkFirmwareIfDue();
   ReceivedPacket received;
   while (xQueueReceive(receivedPackets, &received, 0) == pdTRUE) {
-    if (isDuplicate(received.packet.sequence)) {
-      continue;
-    }
-    countMissed(received.packet.sequence);
-    printPacket(received);
-    if (received.packet.kind == LINK_GESTURE) {
-      applyGesture(received.packet.gesture);
-    }
+    handlePacket(received);
   }
   delay(10);
 }

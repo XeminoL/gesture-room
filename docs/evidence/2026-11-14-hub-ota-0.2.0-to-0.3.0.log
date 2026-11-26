@@ -1,0 +1,17 @@
+# part 1 (seconds since capture start)
+276.0 # updating 0.2.0 to 0.3.0
+# part 2 (new capture, seconds since its start)
+59.4 # update written, restarting
+60.0 ESP-ROM:esp32s3-20210327
+60.0 Build:Mar 27 2021
+60.0 rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+60.0 Saved PC:0x4037a996
+60.0 SPIWP:0xee
+60.0 mode:DIO, clock div:1
+60.0 load:0x3fce2820,len:0x10cc
+60.0 load:0x403c8700,len:0xc2c
+60.0 load:0x403cb700,len:0x30b0
+60.0 entry 0x403c88b8
+63.0 # wifi nowifinolife, ip 10.19.215.1
+63.0 # hub mac 80:B5:4E:DE:EA:B4, channel 6
+64.0 # firmware gesture-hub 0.3.0 reported
