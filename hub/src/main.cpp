@@ -12,6 +12,8 @@ constexpr uint32_t WIFI_POLL_MS = 100;
 constexpr size_t QUEUE_LENGTH = 128;
 constexpr size_t MAC_LENGTH = 6;
 constexpr int LIGHT_PIN = 48;
+constexpr uint8_t BLINK_COUNT = 4;
+constexpr uint32_t BLINK_HALF_PERIOD_MS = 120;
 constexpr char SAMPLES_ON_COMMAND = 'r';
 constexpr char SAMPLES_OFF_COMMAND = 'x';
 constexpr size_t SAMPLE_LINE_LENGTH = 80;
@@ -28,6 +30,8 @@ bool hasLastSequence = false;
 uint32_t lastSequence = 0;
 uint32_t missedPackets = 0;
 bool lightOn = false;
+uint8_t blinkStepsLeft = 0;
+uint32_t nextBlinkMs = 0;
 bool samplesRequested = false;
 
 void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int length) {
@@ -156,21 +160,26 @@ const char *gestureName(uint8_t gesture) {
   }
 }
 
-void setLight(bool on) {
-  lightOn = on;
+// blink in the loop so packets keep flowing while the light flashes
+void updateBlink() {
+  if (blinkStepsLeft == 0 || static_cast<int32_t>(millis() - nextBlinkMs) < 0) {
+    return;
+  }
+  lightOn = !lightOn;
   digitalWrite(LIGHT_PIN, lightOn ? HIGH : LOW);
-  Serial.printf("# light %s\n", lightOn ? "on" : "off");
+  blinkStepsLeft--;
+  nextBlinkMs += BLINK_HALF_PERIOD_MS;
+  if (blinkStepsLeft == 0) {
+    lightOn = false;
+    digitalWrite(LIGHT_PIN, LOW);
+  }
 }
 
 void applyGesture(uint8_t gesture) {
   Serial.printf("# gesture %s\n", gestureName(gesture));
-  if (gesture == GESTURE_TOGGLE_LIGHT) {
-    setLight(!lightOn);
-  } else if (gesture == GESTURE_UP) {
-    setLight(true);
-  } else if (gesture == GESTURE_DOWN) {
-    setLight(false);
-  }
+  lightOn = false;
+  blinkStepsLeft = 2 * BLINK_COUNT;
+  nextBlinkMs = millis();
 }
 
 void handlePacket(const ReceivedPacket &received) {
@@ -213,6 +222,7 @@ void setup() {
 void loop() {
   checkFirmwareIfDue();
   handleSerialCommands();
+  updateBlink();
   ReceivedPacket received;
   while (xQueueReceive(receivedPackets, &received, 0) == pdTRUE) {
     handlePacket(received);
