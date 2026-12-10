@@ -36,9 +36,10 @@ constexpr float STILL_LIMIT_DPS = 5.0f;
 constexpr uint32_t SETTLE_MS = 300;
 
 uint8_t imuAddress = 0;
-float gyroBiasX = 0;
-float gyroBiasY = 0;
-float gyroBiasZ = 0;
+// measured on this MPU6050 on 26/11, used until a still start measures again
+float gyroBiasX = -25.07f;
+float gyroBiasY = -2.80f;
+float gyroBiasZ = -0.41f;
 
 bool writeRegister(uint8_t reg, uint8_t value) {
   Wire.beginTransmission(imuAddress);
