@@ -1,13 +1,15 @@
 #include "room_link.h"
 
 #include <ArduinoJson.h>
+#include <Preferences.h>
 #include <PubSubClient.h>
 #include <WiFi.h>
 #include <esp_random.h>
 
 #include "gesture_link.h"
 
-// the laptop that shares the hotspot is the Wi-Fi gateway and runs the broker
+// the broker runs on the laptop: the Wi-Fi gateway when the laptop shares the hotspot,
+// otherwise the address saved with setBrokerAddress
 constexpr uint16_t BROKER_PORT = 1884;
 constexpr char EVENT_TOPIC[] = "gesture-room/sim/event";
 constexpr char STATE_TOPIC[] = "gesture-room/sim/state";
@@ -16,6 +18,8 @@ constexpr uint16_t SOCKET_TIMEOUT_S = 2;
 constexpr uint16_t KEEPALIVE_S = 30;
 constexpr size_t BUFFER_SIZE = 1024;
 constexpr size_t ID_LENGTH = 40;
+constexpr char SETTINGS_NAMESPACE[] = "room";
+constexpr char BROKER_KEY[] = "broker";
 
 WiFiClient brokerSocket;
 PubSubClient broker(brokerSocket);
@@ -24,6 +28,7 @@ uint32_t nextConnectMs = 0;
 uint32_t bootNonce = 0;
 uint32_t publishedCount = 0;
 char clientId[24];
+IPAddress savedBroker;
 
 const char *actionName(uint8_t gesture) {
   switch (gesture) {
@@ -60,6 +65,26 @@ void startRoomLink(RoomStateHandler onState) {
   broker.setSocketTimeout(SOCKET_TIMEOUT_S);
   broker.setKeepAlive(KEEPALIVE_S);
   broker.setCallback(onBrokerMessage);
+  Preferences settings;
+  settings.begin(SETTINGS_NAMESPACE, true);
+  savedBroker.fromString(settings.getString(BROKER_KEY, ""));
+  settings.end();
+}
+
+void setBrokerAddress(const char *address) {
+  IPAddress parsed;
+  if (address[0] != '\0' && !parsed.fromString(address)) {
+    Serial.printf("# broker address '%s' is not an IPv4 address\n", address);
+    return;
+  }
+  Preferences settings;
+  settings.begin(SETTINGS_NAMESPACE, false);
+  settings.putString(BROKER_KEY, address);
+  settings.end();
+  savedBroker = parsed;
+  Serial.printf("# broker set to %s\n", address[0] != '\0' ? address : "wifi gateway");
+  broker.disconnect();
+  nextConnectMs = millis();
 }
 
 void updateRoomLink() {
@@ -74,7 +99,7 @@ void updateRoomLink() {
     return;
   }
   nextConnectMs = millis() + RECONNECT_PERIOD_MS;
-  IPAddress host = WiFi.gatewayIP();
+  IPAddress host = savedBroker != IPAddress() ? savedBroker : WiFi.gatewayIP();
   broker.setServer(host, BROKER_PORT);
   if (broker.connect(clientId) && broker.subscribe(STATE_TOPIC)) {
     Serial.printf("# mqtt connected to %s:%u\n", host.toString().c_str(), BROKER_PORT);

@@ -18,6 +18,8 @@ constexpr uint32_t BLINK_HALF_PERIOD_MS = 120;
 constexpr char SAMPLES_ON_COMMAND = 'r';
 constexpr char SAMPLES_OFF_COMMAND = 'x';
 constexpr size_t SAMPLE_LINE_LENGTH = 80;
+constexpr char BROKER_COMMAND = 'b';
+constexpr size_t COMMAND_LINE_LENGTH = 32;
 
 struct ReceivedPacket {
   uint8_t sender[MAC_LENGTH];
@@ -141,6 +143,14 @@ void handleSerialCommands() {
       samplesRequested = true;
     } else if (command == SAMPLES_OFF_COMMAND) {
       samplesRequested = false;
+    } else if (command == BROKER_COMMAND) {
+      // "b 10.0.0.5" saves the broker address, a bare "b" goes back to the Wi-Fi gateway
+      char address[COMMAND_LINE_LENGTH];
+      size_t length = Serial.readBytesUntil('\n', address, sizeof(address) - 1);
+      address[length] = '\0';
+      String trimmed(address);
+      trimmed.trim();
+      setBrokerAddress(trimmed.c_str());
     }
   }
 }

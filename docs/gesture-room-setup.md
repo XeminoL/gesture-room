@@ -62,7 +62,9 @@ Trên mạch relay Tasmota (ESP32-C3), vào Configuration → MQTT: Host `192.16
 & $gesturePython tools/room_gateway.py --local-host 192.168.137.1 --tasmota-topic relay4 --auto-fan
 ```
 
-Hub in `# mqtt connected to 192.168.137.1:1884` khi đã nối được. Mỗi cử chỉ hub gửi `{"action": "circle" | "flick", "id": "gesture-hub-<mac>-<số khởi động>-<thứ tự>"}` lên `gesture-room/sim/event`, rồi theo dõi `gesture-room/sim/state` để đèn LED trên hub (GPIO48) bật tắt theo trạng thái đèn của phòng.
+Hub in `# mqtt connected to <địa chỉ>:1884` khi đã nối được.
+
+Nếu hub và laptop cùng vào hotspot điện thoại, gateway Wi-Fi của hub là điện thoại chứ không phải laptop. Khi đó mở cổng serial của hub (115200) và gõ `b <IP của laptop>`, ví dụ `b 10.211.91.202`. Hub lưu địa chỉ này trong bộ nhớ và dùng lại sau khi khởi động lại; gõ `b` trống để quay về gateway Wi-Fi. Windows phải xếp mạng đó là **Private**: ở hồ sơ Public, máy này bỏ qua mọi luật cho phép kết nối vào, nên mở cổng 1884 cũng không có tác dụng. Lưu ý `192.168.137.1` có thể đã bị card ảo VMware chiếm. Mỗi cử chỉ hub gửi `{"action": "circle" | "flick", "id": "gesture-hub-<mac>-<số khởi động>-<thứ tự>"}` lên `gesture-room/sim/event`, rồi theo dõi `gesture-room/sim/state` để đèn LED trên hub (GPIO48) bật tắt theo trạng thái đèn của phòng.
 
 Gateway điều khiển relay theo trạng thái phòng: relay 1 là đèn, relay 2, 3, 4 là quạt mức 1, 2, 3 (mỗi lúc chỉ một relay quạt bật, relay cũ tắt trước). Gateway đọc nhiệt độ từ `tele/relay4/SENSOR`.
 
