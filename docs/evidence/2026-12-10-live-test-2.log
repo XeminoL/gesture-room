@@ -1,0 +1,82 @@
+10:43:49 heartbeat seq=1 gesture=0 from=98:88:E0:70:F0:0C rssi=-60 missed=0
+10:43:50 heartbeat seq=102 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=2
+10:43:51 heartbeat seq=203 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=2
+10:43:52 heartbeat seq=304 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=4
+10:43:53 heartbeat seq=405 gesture=0 from=98:88:E0:70:F0:0C rssi=-69 missed=7
+10:43:54 heartbeat seq=506 gesture=0 from=98:88:E0:70:F0:0C rssi=-62 missed=9
+10:43:55 heartbeat seq=607 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=11
+10:43:56 heartbeat seq=708 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=11
+10:43:57 heartbeat seq=809 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=12
+10:43:58 heartbeat seq=910 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=14
+10:43:59 heartbeat seq=1011 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=17
+10:44:00 heartbeat seq=1112 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=20
+10:44:01 heartbeat seq=1213 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=23
+10:44:02 heartbeat seq=1314 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=26
+10:44:03 heartbeat seq=1415 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=31
+10:44:04 heartbeat seq=1516 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=34
+10:44:05 heartbeat seq=1617 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=35
+10:44:06 heartbeat seq=1718 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=35
+10:44:07 gesture seq=1806 gesture=2 from=98:88:E0:70:F0:0C rssi=-54 missed=35
+10:44:07 # gesture flick published
+10:44:07 # room light=on fan=3
+10:44:07 heartbeat seq=1820 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=35
+10:44:08 heartbeat seq=1921 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=35
+10:44:09 heartbeat seq=2022 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=35
+10:44:10 heartbeat seq=2123 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=36
+10:44:11 heartbeat seq=2224 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=36
+10:44:12 heartbeat seq=2325 gesture=0 from=98:88:E0:70:F0:0C rssi=-43 missed=37
+10:44:13 heartbeat seq=2426 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=38
+10:44:14 heartbeat seq=2527 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=38
+10:44:15 heartbeat seq=2628 gesture=0 from=98:88:E0:70:F0:0C rssi=-42 missed=38
+10:44:16 heartbeat seq=2729 gesture=0 from=98:88:E0:70:F0:0C rssi=-42 missed=38
+10:44:17 heartbeat seq=2830 gesture=0 from=98:88:E0:70:F0:0C rssi=-46 missed=41
+10:44:19 heartbeat seq=3032 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=44
+10:44:20 heartbeat seq=3133 gesture=0 from=98:88:E0:70:F0:0C rssi=-47 missed=44
+10:44:21 heartbeat seq=3234 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=47
+10:44:22 heartbeat seq=3335 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=47
+10:44:23 gesture seq=3433 gesture=2 from=98:88:E0:70:F0:0C rssi=-43 missed=47
+10:44:23 # gesture flick published
+10:44:23 # room light=on fan=0
+10:44:23 heartbeat seq=3437 gesture=0 from=98:88:E0:70:F0:0C rssi=-44 missed=47
+10:44:24 heartbeat seq=3538 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=47
+10:44:25 heartbeat seq=3639 gesture=0 from=98:88:E0:70:F0:0C rssi=-43 missed=47
+10:44:25 gesture seq=3643 gesture=2 from=98:88:E0:70:F0:0C rssi=-43 missed=47
+10:44:25 # gesture flick published
+10:44:25 # room light=on fan=1
+10:44:26 gesture seq=3728 gesture=2 from=98:88:E0:70:F0:0C rssi=-44 missed=47
+10:44:26 # gesture flick published
+10:44:26 # room light=on fan=2
+10:44:26 heartbeat seq=3742 gesture=0 from=98:88:E0:70:F0:0C rssi=-44 missed=47
+10:44:27 heartbeat seq=3843 gesture=0 from=98:88:E0:70:F0:0C rssi=-44 missed=48
+10:44:28 heartbeat seq=3944 gesture=0 from=98:88:E0:70:F0:0C rssi=-47 missed=48
+10:44:29 heartbeat seq=4045 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=48
+10:44:30 heartbeat seq=4146 gesture=0 from=98:88:E0:70:F0:0C rssi=-47 missed=48
+10:44:31 heartbeat seq=4247 gesture=0 from=98:88:E0:70:F0:0C rssi=-43 missed=48
+10:44:32 heartbeat seq=4348 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=48
+10:44:33 heartbeat seq=4449 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=48
+10:44:34 heartbeat seq=4550 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=48
+10:44:35 heartbeat seq=4651 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=49
+10:44:36 heartbeat seq=4752 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=49
+10:44:37 heartbeat seq=4853 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=53
+10:44:38 heartbeat seq=4954 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=57
+10:44:39 heartbeat seq=5055 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=67
+10:44:40 heartbeat seq=5156 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=69
+10:44:41 heartbeat seq=5257 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=70
+10:44:42 heartbeat seq=5358 gesture=0 from=98:88:E0:70:F0:0C rssi=-46 missed=71
+10:44:43 heartbeat seq=5459 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=71
+10:44:44 heartbeat seq=5560 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=71
+10:44:45 heartbeat seq=5661 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=71
+10:44:46 heartbeat seq=5762 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=72
+10:44:47 heartbeat seq=5863 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=73
+10:44:48 heartbeat seq=5964 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=73
+10:44:49 heartbeat seq=6065 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=73
+10:44:50 heartbeat seq=6166 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=73
+10:44:51 heartbeat seq=6267 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=73
+10:44:52 heartbeat seq=6368 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=73
+10:44:53 heartbeat seq=6469 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=74
+10:44:54 heartbeat seq=6570 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=74
+10:44:55 heartbeat seq=6671 gesture=0 from=98:88:E0:70:F0:0C rssi=-67 missed=75
+10:44:56 heartbeat seq=6772 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=75
+10:44:57 heartbeat seq=6873 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=75
+10:44:58 heartbeat seq=6974 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=76
+10:44:59 heartbeat seq=7075 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=76

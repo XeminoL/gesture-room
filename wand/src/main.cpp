@@ -18,7 +18,7 @@ constexpr uint32_t BOOT_DELAY_MS = 1000;
 constexpr uint8_t HEARTBEAT_COPIES = 1;
 constexpr uint8_t GESTURE_COPIES = 3;
 constexpr uint8_t STREAM_SEGMENT = 0;
-constexpr float CONFIDENCE_THRESHOLD = 0.9f;
+constexpr float CONFIDENCE_THRESHOLD = 0.7f;
 // one command per motion: ignore what follows a sent gesture for a moment
 constexpr uint32_t GESTURE_COOLDOWN_MS = 700;
 constexpr int IDLE_LABEL = 0;

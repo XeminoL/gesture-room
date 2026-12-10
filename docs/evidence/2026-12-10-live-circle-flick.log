@@ -1,0 +1,57 @@
+10:34:11 gesture seq=453 gesture=1 from=98:88:E0:70:F0:0C rssi=-63 missed=8
+10:34:11 # gesture circle published
+10:34:11 # room light=off fan=0
+10:34:19 gesture seq=141 gesture=1 from=98:88:E0:70:F0:0C rssi=-61 missed=9
+10:34:19 # gesture circle published
+10:34:19 # room light=on fan=0
+10:34:25 gesture seq=752 gesture=2 from=98:88:E0:70:F0:0C rssi=-52 missed=11
+10:34:25 # gesture flick published
+10:34:25 # room light=on fan=1
+10:34:27 gesture seq=940 gesture=2 from=98:88:E0:70:F0:0C rssi=-48 missed=11
+10:34:27 # gesture flick published
+10:34:27 # room light=on fan=2
+10:34:29 gesture seq=1128 gesture=2 from=98:88:E0:70:F0:0C rssi=-60 missed=11
+10:34:29 # gesture flick published
+10:34:29 # room light=on fan=3
+10:34:31 gesture seq=1362 gesture=1 from=98:88:E0:70:F0:0C rssi=-60 missed=14
+10:34:31 # gesture circle published
+10:34:31 # room light=off fan=3
+10:34:32 gesture seq=1444 gesture=2 from=98:88:E0:70:F0:0C rssi=-54 missed=14
+10:34:32 # gesture flick published
+10:34:32 # room light=off fan=0
+10:34:34 gesture seq=1620 gesture=1 from=98:88:E0:70:F0:0C rssi=-63 missed=14
+10:34:34 # gesture circle published
+10:34:34 # room light=on fan=0
+10:35:29 gesture seq=1709 gesture=1 from=98:88:E0:70:F0:0C rssi=-62 missed=133
+10:35:29 # gesture circle published
+10:35:29 # room light=off fan=0
+10:35:34 gesture seq=2215 gesture=2 from=98:88:E0:70:F0:0C rssi=-62 missed=144
+10:35:34 # gesture flick published
+10:35:34 # room light=off fan=1
+10:35:36 gesture seq=2442 gesture=1 from=98:88:E0:70:F0:0C rssi=-57 missed=145
+10:35:36 # gesture circle published
+10:35:36 # room light=on fan=1
+10:35:37 gesture seq=2511 gesture=1 from=98:88:E0:70:F0:0C rssi=-73 missed=145
+10:35:37 # gesture circle published
+10:35:37 # room light=off fan=1
+10:35:39 gesture seq=2764 gesture=2 from=98:88:E0:70:F0:0C rssi=-66 missed=147
+10:35:39 # gesture flick published
+10:35:39 # room light=off fan=2
+10:35:43 gesture seq=3176 gesture=1 from=98:88:E0:70:F0:0C rssi=-66 missed=154
+10:35:43 # gesture circle published
+10:35:43 # room light=on fan=2
+10:35:45 gesture seq=3297 gesture=2 from=98:88:E0:70:F0:0C rssi=-60 missed=159
+10:35:45 # gesture flick published
+10:35:45 # room light=on fan=3
+10:35:46 gesture seq=3422 gesture=1 from=98:88:E0:70:F0:0C rssi=-62 missed=161
+10:35:46 # gesture circle published
+10:35:46 # room light=off fan=3
+10:35:48 gesture seq=3609 gesture=2 from=98:88:E0:70:F0:0C rssi=-69 missed=165
+10:35:48 # gesture flick published
+10:35:48 # room light=off fan=0
+10:35:48 gesture seq=3697 gesture=1 from=98:88:E0:70:F0:0C rssi=-65 missed=169
+10:35:48 # gesture circle published
+10:35:49 # room light=on fan=0
+10:35:53 gesture seq=4154 gesture=1 from=98:88:E0:70:F0:0C rssi=-63 missed=178
+10:35:53 # gesture circle published
+10:35:53 # room light=off fan=0
