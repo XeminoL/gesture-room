@@ -8,8 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data_stream"
 HEADER_OUT = ROOT / "wand" / "src" / "gesture_model.h"
 LABELS = ["idle", "circle", "flick"]
-# folders under data_stream that feed each label: a flick may go sideways (flick), up or down
-FOLDERS = {"idle": ["idle"], "circle": ["circle"], "flick": ["flick", "up", "down"]}
+# folders under data_stream that feed each label; the up/down recordings of 26/11 are left out on purpose:
+# that session flicked and then held still, so most segments run 1.5 s and taught the model that long motions are flicks
+FOLDERS = {"idle": ["idle"], "circle": ["circle"], "flick": ["flick"]}
 CHANNELS = ["ax_g", "ay_g", "az_g", "gx_dps", "gy_dps", "gz_dps"]
 ACCEL_SCALE_G = 4.0
 GYRO_SCALE_DPS = 500.0

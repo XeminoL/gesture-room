@@ -21,6 +21,11 @@ constexpr uint8_t STREAM_SEGMENT = 0;
 constexpr float CONFIDENCE_THRESHOLD = 0.7f;
 // one command per motion: ignore what follows a sent gesture for a moment
 constexpr uint32_t GESTURE_COOLDOWN_MS = 700;
+// one circle takes longer than 0.55 s and one flick less than 1.2 s (100 Hz samples)
+constexpr size_t CIRCLE_MIN_SAMPLES = 55;
+constexpr size_t FLICK_MAX_SAMPLES = 120;
+constexpr int CIRCLE_LABEL = 1;
+constexpr int FLICK_LABEL = 2;
 constexpr int IDLE_LABEL = 0;
 
 uint32_t nextSampleUs = 0;
@@ -47,6 +52,11 @@ void classifyMotion() {
   logWithoutBlocking("# gesture %s %.2f (%u samples, %lu us)\n", gestureLabelName(result.label), result.confidence,
                      static_cast<unsigned>(gestureSampleCount()), elapsedUs);
   if (result.label == IDLE_LABEL || result.confidence < CONFIDENCE_THRESHOLD) {
+    return;
+  }
+  size_t samples = gestureSampleCount();
+  if ((result.label == CIRCLE_LABEL && samples < CIRCLE_MIN_SAMPLES) ||
+      (result.label == FLICK_LABEL && samples > FLICK_MAX_SAMPLES)) {
     return;
   }
   if (hasSentGesture && millis() - lastGestureMs < GESTURE_COOLDOWN_MS) {
