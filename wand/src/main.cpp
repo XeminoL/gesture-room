@@ -45,7 +45,7 @@ void classifyMotion() {
   if (result.label == IDLE_LABEL || result.confidence < CONFIDENCE_THRESHOLD) {
     return;
   }
-  uint8_t gesture = static_cast<uint8_t>(GESTURE_UP + result.label - 1);
+  uint8_t gesture = static_cast<uint8_t>(result.label);
   if (!sendLinkPacket(LINK_GESTURE, gesture, GESTURE_COPIES)) {
     logWithoutBlocking("# gesture send failed\n");
   }

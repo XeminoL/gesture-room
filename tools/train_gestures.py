@@ -7,7 +7,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data_stream"
 HEADER_OUT = ROOT / "wand" / "src" / "gesture_model.h"
-LABELS = ["idle", "up", "down", "left", "right"]
+LABELS = ["idle", "circle", "flick"]
 CHANNELS = ["ax_g", "ay_g", "az_g", "gx_dps", "gy_dps", "gz_dps"]
 ACCEL_SCALE_G = 4.0
 GYRO_SCALE_DPS = 500.0

@@ -8,7 +8,7 @@ import serial
 from record_gestures import BAUD_RATE, DEFAULT_OUTPUT, MIN_SAMPLES, READ_TIMEOUT_SECONDS, SEGMENT_GAP_SECONDS, \
     parse_sample, save_segment
 
-LABELS = ["up", "down", "left", "right", "idle"]
+LABELS = ["circle", "flick", "idle"]
 
 
 def make_sequence(per_label, seed):

@@ -5,6 +5,7 @@
 
 #include "gesture_link.h"
 #include "ota.h"
+#include "room_link.h"
 #include "secrets.h"
 
 constexpr uint32_t WIFI_CONNECT_TIMEOUT_MS = 15000;
@@ -30,6 +31,7 @@ bool hasLastSequence = false;
 uint32_t lastSequence = 0;
 uint32_t missedPackets = 0;
 bool lightOn = false;
+bool roomLightOn = false;
 uint8_t blinkStepsLeft = 0;
 uint32_t nextBlinkMs = 0;
 bool samplesRequested = false;
@@ -145,16 +147,10 @@ void handleSerialCommands() {
 
 const char *gestureName(uint8_t gesture) {
   switch (gesture) {
-    case GESTURE_TOGGLE_LIGHT:
-      return "toggle";
-    case GESTURE_UP:
-      return "up";
-    case GESTURE_DOWN:
-      return "down";
-    case GESTURE_LEFT:
-      return "left";
-    case GESTURE_RIGHT:
-      return "right";
+    case GESTURE_CIRCLE:
+      return "circle";
+    case GESTURE_FLICK:
+      return "flick";
     default:
       return "none";
   }
@@ -170,13 +166,24 @@ void updateBlink() {
   blinkStepsLeft--;
   nextBlinkMs += BLINK_HALF_PERIOD_MS;
   if (blinkStepsLeft == 0) {
-    lightOn = false;
-    digitalWrite(LIGHT_PIN, LOW);
+    lightOn = roomLightOn;
+    digitalWrite(LIGHT_PIN, lightOn ? HIGH : LOW);
+  }
+}
+
+// the LED follows the light state the gateway reports
+void onRoomState(bool light, int fanLevel) {
+  Serial.printf("# room light=%s fan=%d\n", light ? "on" : "off", fanLevel);
+  roomLightOn = light;
+  if (blinkStepsLeft == 0) {
+    lightOn = light;
+    digitalWrite(LIGHT_PIN, lightOn ? HIGH : LOW);
   }
 }
 
 void applyGesture(uint8_t gesture) {
-  Serial.printf("# gesture %s\n", gestureName(gesture));
+  bool sent = publishGesture(gesture);
+  Serial.printf("# gesture %s%s\n", gestureName(gesture), sent ? " published" : ", mqtt offline");
   lightOn = false;
   blinkStepsLeft = 2 * BLINK_COUNT;
   nextBlinkMs = millis();
@@ -214,6 +221,7 @@ void setup() {
   } else {
     Serial.println("# radio start failed");
   }
+  startRoomLink(onRoomState);
   if (WiFi.status() == WL_CONNECTED) {
     reportFirmware();
   }
@@ -221,6 +229,7 @@ void setup() {
 
 void loop() {
   checkFirmwareIfDue();
+  updateRoomLink();
   handleSerialCommands();
   updateBlink();
   ReceivedPacket received;
