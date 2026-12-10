@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data_stream"
 HEADER_OUT = ROOT / "wand" / "src" / "gesture_model.h"
 LABELS = ["idle", "circle", "flick"]
+# folders under data_stream that feed each label: a flick may go sideways (flick), up or down
+FOLDERS = {"idle": ["idle"], "circle": ["circle"], "flick": ["flick", "up", "down"]}
 CHANNELS = ["ax_g", "ay_g", "az_g", "gx_dps", "gy_dps", "gz_dps"]
 ACCEL_SCALE_G = 4.0
 GYRO_SCALE_DPS = 500.0
@@ -31,9 +33,10 @@ def load_segment(path):
 def load_dataset():
     segments, labels = [], []
     for index, label in enumerate(LABELS):
-        for path in sorted((DATA_DIR / label).glob("*.csv")):
-            segments.append(load_segment(path))
-            labels.append(index)
+        for folder in FOLDERS[label]:
+            for path in sorted((DATA_DIR / folder).glob("*.csv")):
+                segments.append(load_segment(path))
+                labels.append(index)
     return segments, np.array(labels)
 
 

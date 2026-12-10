@@ -34,11 +34,19 @@ def load_exported_model():
     return params
 
 
+BATCH_SIZE = 50
+
+
 def main():
     build()
-    files = sorted(p for label in tg.LABELS for p in (tg.DATA_DIR / label).glob("*.csv"))
-    output = subprocess.run([str(BINARY)] + [str(p) for p in files], check=True, capture_output=True, text=True,
-                            env=ENV).stdout.splitlines()
+    files = sorted(p for label in tg.LABELS for folder in tg.FOLDERS[label]
+                   for p in (tg.DATA_DIR / folder).glob("*.csv"))
+    output = []
+    # Windows caps a command line near 32 KB, so pass the files in batches
+    for start in range(0, len(files), BATCH_SIZE):
+        batch = [str(p) for p in files[start:start + BATCH_SIZE]]
+        output += subprocess.run([str(BINARY)] + batch, check=True, capture_output=True, text=True,
+                                 env=ENV).stdout.splitlines()
     params = load_exported_model()
     mismatches = 0
     correct = 0
@@ -50,7 +58,7 @@ def main():
         if not (same_label and close):
             mismatches += 1
             print(f"mismatch {path.name}: c++ {label} {confidence}, python {probs.argmax()} {probs.max():.6f}")
-        correct += int(label) == tg.LABELS.index(path.parent.name)
+        correct += int(label) == next(i for i, name in enumerate(tg.LABELS) if path.parent.name in tg.FOLDERS[name])
     print(f"{len(files)} files, {mismatches} mismatches between C++ and Python, "
           f"{correct}/{len(files)} match the recorded label (training data, not a test score)")
     sys.exit(1 if mismatches else 0)
