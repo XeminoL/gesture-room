@@ -1,0 +1,100 @@
+17:49:48 gesture seq=4475 gesture=3 from=98:88:E0:70:F0:0C rssi=-35 missed=2291
+17:49:48 # gesture down
+17:49:54 gesture seq=4867 gesture=4 from=98:88:E0:70:F0:0C rssi=-29 missed=2291
+17:49:54 # gesture left
+17:49:57 gesture seq=5142 gesture=4 from=98:88:E0:70:F0:0C rssi=-27 missed=2291
+17:49:57 # gesture left
+17:49:59 gesture seq=5346 gesture=5 from=98:88:E0:70:F0:0C rssi=-33 missed=2291
+17:49:59 # gesture right
+17:50:02 gesture seq=5628 gesture=4 from=98:88:E0:70:F0:0C rssi=-26 missed=2291
+17:50:02 # gesture left
+17:50:04 gesture seq=5843 gesture=4 from=98:88:E0:70:F0:0C rssi=-25 missed=2291
+17:50:04 # gesture left
+17:50:07 gesture seq=6116 gesture=4 from=98:88:E0:70:F0:0C rssi=-27 missed=2291
+17:50:07 # gesture left
+17:50:08 gesture seq=6232 gesture=4 from=98:88:E0:70:F0:0C rssi=-30 missed=2291
+17:50:08 # gesture left
+17:50:09 gesture seq=6339 gesture=4 from=98:88:E0:70:F0:0C rssi=-28 missed=2291
+17:50:09 # gesture left
+17:50:09 gesture seq=6408 gesture=4 from=98:88:E0:70:F0:0C rssi=-29 missed=2291
+17:50:09 # gesture left
+17:50:12 gesture seq=6668 gesture=4 from=98:88:E0:70:F0:0C rssi=-29 missed=2291
+17:50:12 # gesture left
+17:50:13 gesture seq=6794 gesture=5 from=98:88:E0:70:F0:0C rssi=-34 missed=2291
+17:50:13 # gesture right
+17:50:15 gesture seq=6995 gesture=4 from=98:88:E0:70:F0:0C rssi=-33 missed=2291
+17:50:15 # gesture left
+17:50:18 gesture seq=7242 gesture=4 from=98:88:E0:70:F0:0C rssi=-36 missed=2291
+17:50:18 # gesture left
+17:50:19 gesture seq=7380 gesture=4 from=98:88:E0:70:F0:0C rssi=-36 missed=2291
+17:50:19 # gesture left
+17:50:20 gesture seq=7512 gesture=4 from=98:88:E0:70:F0:0C rssi=-35 missed=2291
+17:50:20 # gesture left
+17:50:24 gesture seq=7835 gesture=5 from=98:88:E0:70:F0:0C rssi=-40 missed=2291
+17:50:24 # gesture right
+17:50:25 gesture seq=7938 gesture=5 from=98:88:E0:70:F0:0C rssi=-34 missed=2291
+17:50:25 # gesture right
+17:50:26 gesture seq=8074 gesture=5 from=98:88:E0:70:F0:0C rssi=-29 missed=2291
+17:50:26 # gesture right
+17:50:27 gesture seq=8175 gesture=5 from=98:88:E0:70:F0:0C rssi=-32 missed=2291
+17:50:27 # gesture right
+17:50:28 gesture seq=8301 gesture=5 from=98:88:E0:70:F0:0C rssi=-32 missed=2291
+17:50:28 # gesture right
+17:50:29 gesture seq=8422 gesture=4 from=98:88:E0:70:F0:0C rssi=-40 missed=2291
+17:50:29 # gesture left
+17:50:30 gesture seq=8532 gesture=5 from=98:88:E0:70:F0:0C rssi=-43 missed=2291
+17:50:30 # gesture right
+17:50:32 gesture seq=8653 gesture=5 from=98:88:E0:70:F0:0C rssi=-43 missed=2291
+17:50:32 # gesture right
+17:50:33 gesture seq=8780 gesture=4 from=98:88:E0:70:F0:0C rssi=-43 missed=2291
+17:50:33 # gesture left
+17:50:34 gesture seq=8871 gesture=4 from=98:88:E0:70:F0:0C rssi=-48 missed=2291
+17:50:34 # gesture left
+17:50:44 gesture seq=214 gesture=4 from=98:88:E0:70:F0:0C rssi=-42 missed=2291
+17:50:44 # gesture left
+17:50:45 gesture seq=291 gesture=4 from=98:88:E0:70:F0:0C rssi=-54 missed=2291
+17:50:45 # gesture left
+17:50:48 gesture seq=617 gesture=4 from=98:88:E0:70:F0:0C rssi=-44 missed=2291
+17:50:48 # gesture left
+17:50:50 gesture seq=757 gesture=5 from=98:88:E0:70:F0:0C rssi=-45 missed=2291
+17:50:50 # gesture right
+17:50:50 gesture seq=815 gesture=4 from=98:88:E0:70:F0:0C rssi=-47 missed=2291
+17:50:50 # gesture left
+17:50:53 gesture seq=1123 gesture=4 from=98:88:E0:70:F0:0C rssi=-42 missed=2291
+17:50:53 # gesture left
+17:50:55 gesture seq=1272 gesture=4 from=98:88:E0:70:F0:0C rssi=-44 missed=2291
+17:50:55 # gesture left
+17:50:56 gesture seq=1369 gesture=5 from=98:88:E0:70:F0:0C rssi=-44 missed=2291
+17:50:56 # gesture right
+17:50:58 gesture seq=1572 gesture=5 from=98:88:E0:70:F0:0C rssi=-41 missed=2291
+17:50:58 # gesture right
+17:51:00 gesture seq=1761 gesture=5 from=98:88:E0:70:F0:0C rssi=-42 missed=2291
+17:51:00 # gesture right
+17:51:01 gesture seq=1949 gesture=3 from=98:88:E0:70:F0:0C rssi=-36 missed=2291
+17:51:01 # gesture down
+17:51:02 gesture seq=2016 gesture=4 from=98:88:E0:70:F0:0C rssi=-36 missed=2291
+17:51:02 # gesture left
+17:55:57 gesture seq=153 gesture=2 from=98:88:E0:70:F0:0C rssi=-45 missed=2632
+17:55:57 # gesture up
+17:55:59 gesture seq=363 gesture=2 from=98:88:E0:70:F0:0C rssi=-35 missed=2634
+17:55:59 # gesture up
+17:56:00 gesture seq=551 gesture=4 from=98:88:E0:70:F0:0C rssi=-50 missed=2634
+17:56:00 # gesture left
+17:56:02 gesture seq=739 gesture=5 from=98:88:E0:70:F0:0C rssi=-42 missed=2634
+17:56:02 # gesture right
+17:56:04 gesture seq=927 gesture=5 from=98:88:E0:70:F0:0C rssi=-38 missed=2634
+17:56:04 # gesture right
+17:56:06 gesture seq=1114 gesture=4 from=98:88:E0:70:F0:0C rssi=-55 missed=2634
+17:56:06 # gesture left
+17:56:10 gesture seq=1489 gesture=5 from=98:88:E0:70:F0:0C rssi=-41 missed=2634
+17:56:10 # gesture right
+17:56:12 gesture seq=1680 gesture=2 from=98:88:E0:70:F0:0C rssi=-34 missed=2635
+17:56:12 # gesture up
+17:56:12 gesture seq=1740 gesture=5 from=98:88:E0:70:F0:0C rssi=-33 missed=2635
+17:56:12 # gesture right
+17:56:14 gesture seq=1920 gesture=5 from=98:88:E0:70:F0:0C rssi=-33 missed=2635
+17:56:14 # gesture right
+17:56:35 gesture seq=4032 gesture=5 from=98:88:E0:70:F0:0C rssi=-36 missed=2635
+17:56:35 # gesture right
+17:56:42 gesture seq=4768 gesture=5 from=98:88:E0:70:F0:0C rssi=-40 missed=2635
+17:56:42 # gesture right

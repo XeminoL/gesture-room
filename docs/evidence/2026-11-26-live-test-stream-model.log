@@ -1,121 +1,149 @@
-17:16:12.827 wand: # imu not found at 0x68 or 0x69
-17:16:13.829 wand: # imu not found at 0x68 or 0x69
-17:16:14.829 wand: # imu not found at 0x68 or 0x69
-17:16:15.830 wand: # imu not found at 0x68 or 0x69
-17:16:16.828 wand: # imu not found at 0x68 or 0x69
-17:16:17.831 wand: # imu not found at 0x68 or 0x69
-17:16:18.830 wand: # imu not found at 0x68 or 0x69
-17:16:19.831 wand: # imu not found at 0x68 or 0x69
-17:16:20.831 wand: # imu not found at 0x68 or 0x69
-17:16:21.832 wand: # imu not found at 0x68 or 0x69
-17:16:22.832 wand: # imu not found at 0x68 or 0x69
-17:16:23.834 wand: # imu not found at 0x68 or 0x69
-17:16:24.832 wand: # imu not found at 0x68 or 0x69
-17:16:25.835 wand: # imu not found at 0x68 or 0x69
-17:16:26.834 wand: # imu not found at 0x68 or 0x69
-17:16:27.835 wand: # imu not found at 0x68 or 0x69
-17:16:28.835 wand: # imu not found at 0x68 or 0x69
-17:16:29.837 wand: # imu not found at 0x68 or 0x69
-17:16:30.836 wand: # imu not found at 0x68 or 0x69
-17:16:31.838 wand: # imu not found at 0x68 or 0x69
-17:16:32.837 wand: # imu not found at 0x68 or 0x69
-17:16:33.839 wand: # imu not found at 0x68 or 0x69
-17:16:34.838 wand: # imu not found at 0x68 or 0x69
-17:16:35.840 wand: # imu not found at 0x68 or 0x69
-17:16:36.839 wand: # imu not found at 0x68 or 0x69
-17:16:37.839 wand: # imu not found at 0x68 or 0x69
-17:16:38.841 wand: # imu not found at 0x68 or 0x69
-17:16:39.841 wand: # imu not found at 0x68 or 0x69
-17:16:40.841 wand: # imu not found at 0x68 or 0x69
-17:16:41.842 wand: # imu not found at 0x68 or 0x69
-17:16:42.841 wand: # imu not found at 0x68 or 0x69
-17:16:43.842 wand: # imu not found at 0x68 or 0x69
-17:16:44.842 wand: # imu not found at 0x68 or 0x69
-17:16:45.844 wand: # imu not found at 0x68 or 0x69
-17:16:46.843 wand: # imu not found at 0x68 or 0x69
-17:16:47.845 wand: # imu not found at 0x68 or 0x69
-17:16:48.844 wand: # imu not found at 0x68 or 0x69
-17:16:49.846 wand: # imu not found at 0x68 or 0x69
-17:16:50.846 wand: # imu not found at 0x68 or 0x69
-17:16:51.847 wand: # imu not found at 0x68 or 0x69
-17:16:52.847 wand: # imu not found at 0x68 or 0x69
-17:16:53.848 wand: # imu not found at 0x68 or 0x69
-17:16:54.847 wand: # imu not found at 0x68 or 0x69
-17:16:55.849 wand: # imu not found at 0x68 or 0x69
-17:16:56.848 wand: # imu not found at 0x68 or 0x69
-17:16:57.849 wand: # imu not found at 0x68 or 0x69
-17:16:58.849 wand: # imu not found at 0x68 or 0x69
-17:16:59.850 wand: # imu not found at 0x68 or 0x69
-17:17:00.850 wand: # imu not found at 0x68 or 0x69
-17:17:01.851 wand: # imu not found at 0x68 or 0x69
-17:17:02.852 wand: # imu not found at 0x68 or 0x69
-17:17:03.852 wand: # imu not found at 0x68 or 0x69
-17:17:04.853 wand: # imu not found at 0x68 or 0x69
-17:17:05.854 wand: # imu not found at 0x68 or 0x69
-17:17:06.853 wand: # imu not found at 0x68 or 0x69
-17:17:07.854 wand: # imu not found at 0x68 or 0x69
-17:17:08.854 wand: # imu not found at 0x68 or 0x69
-17:17:09.856 wand: # imu not found at 0x68 or 0x69
-17:17:10.855 wand: # imu not found at 0x68 or 0x69
-17:17:11.856 wand: # imu not found at 0x68 or 0x69
-17:17:12.856 wand: # imu not found at 0x68 or 0x69
-17:17:13.857 wand: # imu not found at 0x68 or 0x69
-17:17:14.857 wand: # imu not found at 0x68 or 0x69
-17:17:15.857 wand: # imu not found at 0x68 or 0x69
-17:17:16.857 wand: # imu not found at 0x68 or 0x69
-17:17:17.859 wand: # imu not found at 0x68 or 0x69
-17:17:18.859 wand: # imu not found at 0x68 or 0x69
-17:17:19.860 wand: # imu not found at 0x68 or 0x69
-17:17:20.859 wand: # imu not found at 0x68 or 0x69
-17:17:21.861 wand: # imu not found at 0x68 or 0x69
-17:17:22.861 wand: # imu not found at 0x68 or 0x69
-17:17:23.862 wand: # imu not found at 0x68 or 0x69
-17:17:24.861 wand: # imu not found at 0x68 or 0x69
-17:17:25.863 wand: # imu not found at 0x68 or 0x69
-17:17:26.863 wand: # imu not found at 0x68 or 0x69
-17:17:27.863 wand: # imu not found at 0x68 or 0x69
-17:17:28.863 wand: # imu not found at 0x68 or 0x69
-17:17:29.865 wand: # imu not found at 0x68 or 0x69
-17:17:30.864 wand: # imu not found at 0x68 or 0x69
-17:17:31.866 wand: # imu not found at 0x68 or 0x69
-17:17:32.866 wand: # imu not found at 0x68 or 0x69
-17:17:33.867 wand: # imu not found at 0x68 or 0x69
-17:17:34.867 wand: # imu not found at 0x68 or 0x69
-17:17:35.867 wand: # imu not found at 0x68 or 0x69
-17:17:36.867 wand: # imu not found at 0x68 or 0x69
-17:17:37.868 wand: # imu not found at 0x68 or 0x69
-17:17:38.869 wand: # imu not found at 0x68 or 0x69
-17:17:39.869 wand: # imu not found at 0x68 or 0x69
-17:17:40.869 wand: # imu not found at 0x68 or 0x69
-17:17:41.871 wand: # imu not found at 0x68 or 0x69
-17:17:42.870 wand: # imu not found at 0x68 or 0x69
-17:17:43.871 wand: # imu not found at 0x68 or 0x69
-17:17:44.871 wand: # imu not found at 0x68 or 0x69
-17:17:45.872 wand: # imu not found at 0x68 or 0x69
-17:17:46.872 wand: # imu not found at 0x68 or 0x69
-17:17:47.874 wand: # imu not found at 0x68 or 0x69
-17:17:48.872 wand: # imu not found at 0x68 or 0x69
-17:17:49.874 wand: # imu not found at 0x68 or 0x69
-17:17:50.874 wand: # imu not found at 0x68 or 0x69
-17:17:51.875 wand: # imu not found at 0x68 or 0x69
-17:17:52.874 wand: # imu not found at 0x68 or 0x69
-17:17:53.876 wand: # imu not found at 0x68 or 0x69
-17:17:54.875 wand: # imu not found at 0x68 or 0x69
-17:17:55.877 wand: # imu not found at 0x68 or 0x69
-17:17:56.876 wand: # imu not found at 0x68 or 0x69
-17:17:57.877 wand: # imu not found at 0x68 or 0x69
-17:17:58.879 wand: # imu not found at 0x68 or 0x69
-17:17:59.879 wand: # imu not found at 0x68 or 0x69
-17:18:00.878 wand: # imu not found at 0x68 or 0x69
-17:18:01.880 wand: # imu not found at 0x68 or 0x69
-17:18:02.879 wand: # imu not found at 0x68 or 0x69
-17:18:03.881 wand: # imu not found at 0x68 or 0x69
-17:18:04.880 wand: # imu not found at 0x68 or 0x69
-17:18:05.881 wand: # imu not found at 0x68 or 0x69
-17:18:06.881 wand: # imu not found at 0x68 or 0x69
-17:18:07.883 wand: # imu not found at 0x68 or 0x69
-17:18:08.882 wand: # imu not found at 0x68 or 0x69
-17:18:09.884 wand: # imu not found at 0x68 or 0x69
-17:18:10.883 wand: # imu not found at 0x68 or 0x69
-17:18:11.885 wand: # imu not found at 0x68 or 0x69
-17:18:12.884 wand: # imu not found at 0x68 or 0x69
+17:24:46.188 wand: # gesture idle 0.97 (112 samples, 4766 us)
+17:24:47.757 wand: # gesture idle 0.99 (55 samples, 3120 us)
+17:24:50.128 wand: # gesture idle 0.96 (88 samples, 4069 us)
+17:24:54.319 wand: # gesture left 0.82 (113 samples, 4816 us)
+17:24:54.325 hub: gesture seq=16430 gesture=4 from=98:88:E0:70:F0:0C rssi=-39 missed=0
+17:24:54.326 hub: # gesture left
+17:24:57.216 wand: # gesture idle 0.80 (63 samples, 3233 us)
+17:24:57.947 wand: # gesture idle 0.93 (37 samples, 2467 us)
+17:24:59.227 wand: # gesture idle 0.42 (60 samples, 3255 us)
+17:25:01.180 wand: # gesture up 1.00 (150 samples, 5870 us)
+17:25:01.196 hub: gesture seq=17124 gesture=2 from=98:88:E0:70:F0:0C rssi=-38 missed=7
+17:25:01.196 hub: # gesture up
+17:25:03.030 wand: # gesture idle 0.99 (150 samples, 5868 us)
+17:25:04.878 wand: # gesture right 0.42 (150 samples, 5853 us)
+17:25:08.049 wand: # gesture up 0.77 (150 samples, 5861 us)
+17:25:08.055 hub: gesture seq=17819 gesture=2 from=98:88:E0:70:F0:0C rssi=-33 missed=9
+17:25:08.056 hub: # gesture up
+17:25:09.347 wand: # gesture down 0.52 (95 samples, 4265 us)
+17:25:42.879 wand: # gesture up 0.91 (150 samples, 5932 us)
+17:25:42.885 hub: gesture seq=21338 gesture=2 from=98:88:E0:70:F0:0C rssi=-44 missed=1533
+17:25:42.886 hub: # gesture up
+17:25:44.728 wand: # gesture idle 1.00 (150 samples, 5882 us)
+17:25:45.705 wand: # gesture idle 1.00 (62 samples, 3398 us)
+17:25:46.816 wand: # gesture up 0.99 (76 samples, 3597 us)
+17:25:46.824 hub: gesture seq=21737 gesture=2 from=98:88:E0:70:F0:0C rssi=-42 missed=1585
+17:25:46.824 hub: # gesture up
+17:25:48.476 wand: # gesture idle 1.00 (94 samples, 4263 us)
+17:25:49.405 wand: # gesture idle 1.00 (58 samples, 3223 us)
+17:25:50.285 wand: # gesture idle 1.00 (53 samples, 3063 us)
+17:25:51.034 wand: # gesture idle 0.99 (33 samples, 2463 us)
+17:25:54.247 wand: # gesture idle 1.00 (133 samples, 5381 us)
+17:25:56.098 wand: # gesture down 0.55 (150 samples, 5870 us)
+17:25:57.116 wand: # gesture up 1.00 (57 samples, 3169 us)
+17:25:57.125 hub: gesture seq=22778 gesture=2 from=98:88:E0:70:F0:0C rssi=-47 missed=1730
+17:25:57.125 hub: # gesture up
+17:25:59.079 wand: # gesture right 0.97 (150 samples, 5875 us)
+17:25:59.086 hub: gesture seq=22977 gesture=5 from=98:88:E0:70:F0:0C rssi=-37 missed=1766
+17:25:59.087 hub: # gesture right
+17:25:59.985 wand: # gesture idle 1.00 (56 samples, 3139 us)
+17:26:00.689 wand: # gesture idle 1.00 (17 samples, 2018 us)
+17:26:02.627 wand: # gesture down 1.00 (150 samples, 5955 us)
+17:26:02.636 hub: gesture seq=23336 gesture=3 from=98:88:E0:70:F0:0C rssi=-36 missed=1807
+17:26:02.636 hub: # gesture down
+17:26:04.438 wand: # gesture down 1.00 (145 samples, 5732 us)
+17:26:04.444 hub: gesture seq=23520 gesture=3 from=98:88:E0:70:F0:0C rssi=-43 missed=1808
+17:26:04.445 hub: # gesture down
+17:26:05.128 wand: # imu read failed
+17:26:05.475 wand: Guru Meditation Error: Core  0 panic'ed (Store access fault). Exception was unhandled.
+17:26:05.475 wand: Core  0 register dump:
+17:26:05.476 wand: MEPC    : 0x40804cf6  RA      : 0x40804c9c  SP      : 0x4081c760  GP      : 0x40815d14
+17:26:05.477 wand: TP      : 0x40829c60  T0      : 0x0000001f  T1      : 0x20001040  T2      : 0x00000002
+17:26:05.478 wand: S0/FP   : 0x4087db78  S1      : 0x40829b30  A0      : 0x00009b70  A1      : 0x00000000
+17:26:05.479 wand: A2      : 0x60004000  A3      : 0x0000000d  A4      : 0x00009b70  A5      : 0x00000000
+17:26:05.480 wand: A6      : 0x000000d5  A7      : 0x00000003  S2      : 0x4087defc  S3      : 0x4087defc
+17:26:05.481 wand: S4      : 0x600c2000  S5      : 0x00000068  S6      : 0x00000000  S7      : 0x00000000
+17:26:05.481 wand: S8      : 0x00000000  S9      : 0x00000000  S10     : 0x00000000  S11     : 0x00000000
+17:26:05.482 wand: T3      : 0x00000014  T4      : 0x40822000  T5      : 0x40822000  T6      : 0x0000000d
+17:26:05.483 wand: MSTATUS : 0x00001881  MTVEC   : 0x40800001  MCAUSE  : 0x00000007  MTVAL   : 0x00009b70
+17:26:05.483 wand: MHARTID : 0x00000000
+17:26:05.483 wand: Stack memory:
+17:26:05.484 wand: 4081c760: 0x00000000 0x4081bb3c 0x0000bb20 0x00000000 0x000000d5 0x00000000 0x00000000 0x00000000
+17:26:05.485 wand: 4081c780: 0x00000000 0x00000000 0x00000008 0x00000001 0x00001881 0x8000000c 0x4087e0d4 0x40800fc6
+17:26:05.486 wand: 4081c7a0: 0x00001881 0x80000009 0x4087db78 0x40800270 0x6000a000 0x40806e04 0x40806e10 0x4081c818
+17:26:05.487 wand: 4081c7c0: 0x4081c818 0x4081c8b8 0x4081c8a8 0x00000000 0x4081c7d4 0xffffffff 0x4081c7d4 0x4081c7d4
+17:26:05.488 wand: 4081c7e0: 0x00000001 0x4081c7e8 0xffffffff 0x40827af8 0x40827af8 0x00000000 0x0000000a 0x00000010
+17:26:05.489 wand: 4081c800: 0x0001ffff 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.489 wand: 4081c820: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.491 wand: 4081c840: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.492 wand: 4081c860: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.493 wand: 4081c880: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.494 wand: 4081c8a0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x4081c8c0
+17:26:05.495 wand: 4081c8c0: 0xffffffff 0x4081c8c0 0x4081c8c0 0x00000000 0x4081c8d4 0xffffffff 0x4081c8d4 0x4081c8d4
+17:26:05.496 wand: 4081c8e0: 0x00000000 0x4081c8e0 0x00000000 0x00000000 0x00000000 0x4081c8f8 0xffffffff 0x4081c8f8
+17:26:05.496 wand: 4081c900: 0x4081c8f8 0x00000000 0x4081c90c 0xffffffff 0x4081c90c 0x4081c90c 0x00000001 0x00000001
+17:26:05.497 wand: 4081c920: 0x00000000 0x0001ffff 0x00000000 0x00000000 0x00000004 0x00000000 0x00000000 0x00000000
+17:26:05.498 wand: 4081c940: 0x4081c93c 0x00000000 0x00000000 0x00000000 0x4081c954 0xffffffff 0x4081c954 0x4081c954
+17:26:05.499 wand: 4081c960: 0x00000000 0x4081c968 0xffffffff 0x4081c968 0x4081c968 0x00000001 0x00000001 0x00000000
+17:26:05.499 wand: 4081c980: 0x0001ffff 0x00000000 0x00000000 0x00000001 0x00000000 0x00000000 0x6000a000 0x40806e04
+17:26:05.501 wand: 4081c9a0: 0x40806e10 0x00000000 0x00000000 0x00000000 0x4087f4a8 0x4082f078 0x00000002 0x00000000
+17:26:05.503 wand: 4081c9c0: 0x00000000 0x00000000 0x00000000 0x408224a8 0x408224d8 0x4082250c 0x4082253c 0x4087e280
+17:26:05.504 wand: 4081c9e0: 0x00000000 0x00000000 0x00000000 0x00000000 0x0100007f 0x00000000 0x00000000 0x00000000
+17:26:05.505 wand: 4081ca00: 0x00000000 0x00000000 0x000000ff 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.505 wand: 4081ca20: 0x0100007f 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.507 wand: 4081ca40: 0x00000000 0x01000000 0x00000000 0x00000006 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.508 wand: 4081ca60: 0x00000000 0x00000006 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000006
+17:26:05.509 wand: 4081ca80: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000006 0x00000000 0x00000000
+17:26:05.510 wand: 4081caa0: 0x00000000 0x00000000 0x00000000 0x00000006 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.511 wand: 4081cac0: 0x00000000 0x00000006 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000006
+17:26:05.512 wand: 4081cae0: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000006 0x00000010 0x00000000
+17:26:05.512 wand: 4081cb00: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.513 wand: 4081cb20: 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.545 wand: 4081cb40: 0x4203b646 0x42026c4a 0x00000000 0x42026c4e 0x00000000 0x00000000 0x00000000 0x00000000
+17:26:05.546 wand: ELF file SHA256: d333a11ac
+17:26:05.546 wand: Rebooting...
+17:26:05.546 wand: ESP-ROM:esp32c6-20220919
+17:26:05.547 wand: Build:Sep 19 2022
+17:26:05.547 wand: rst:0xc (SW_CPU),boot:0x7b (SPI_FAST_FLASH_BOOT)
+17:26:05.547 wand: Saved PC:0x4001975a
+17:26:05.547 wand: SPIWP:0xee
+17:26:05.548 wand: mode:DIO, clock div:2
+17:26:05.549 wand: load:0x40875730,len:0x1278
+17:26:05.551 wand: load:0x4086b910,len:0xc58
+17:26:05.554 wand: load:0x4086e610,len:0x31c0
+17:26:05.560 wand: entry 0x4086b910
+17:26:09.843 wand: # nowifinolife not found, using channel 1
+17:26:09.844 wand: # wand mac 98:88:E0:70:F0:0C, channel 1
+17:26:09.862 wand: # i2c devices: 0x68
+17:26:09.968 wand: # imu at 0x68, who_am_i 0x68
+17:26:11.268 wand: # calibration skipped, keep the wand still and send 'c'
+17:26:11.270 wand: # imu ready, send 's' to stream, 'c' to calibrate
+17:26:12.765 wand: # gesture idle 0.99 (150 samples, 5962 us)
+17:26:14.614 wand: # gesture idle 1.00 (147 samples, 5802 us)
+17:26:16.684 wand: # gesture idle 1.00 (127 samples, 5231 us)
+17:26:25.974 hub: gesture seq=153 gesture=2 from=98:88:E0:70:F0:0C rssi=-49 missed=1808
+17:26:25.974 hub: # gesture up
+17:26:27.825 hub: gesture seq=341 gesture=2 from=98:88:E0:70:F0:0C rssi=-44 missed=1808
+17:26:27.826 hub: # gesture up
+17:26:29.683 hub: gesture seq=530 gesture=2 from=98:88:E0:70:F0:0C rssi=-43 missed=1808
+17:26:29.684 hub: # gesture up
+17:26:31.553 hub: gesture seq=720 gesture=2 from=98:88:E0:70:F0:0C rssi=-53 missed=1809
+17:26:31.553 hub: # gesture up
+17:26:34.704 hub: gesture seq=1037 gesture=2 from=98:88:E0:70:F0:0C rssi=-43 missed=1810
+17:26:34.705 hub: # gesture up
+17:26:35.885 hub: gesture seq=1159 gesture=2 from=98:88:E0:70:F0:0C rssi=-45 missed=1810
+17:26:35.885 hub: # gesture up
+17:26:37.765 hub: gesture seq=1347 gesture=2 from=98:88:E0:70:F0:0C rssi=-43 missed=1810
+17:26:37.766 hub: # gesture up
+17:26:39.604 hub: gesture seq=1537 gesture=3 from=98:88:E0:70:F0:0C rssi=-45 missed=1811
+17:26:39.604 hub: # gesture down
+17:26:41.454 hub: gesture seq=1724 gesture=2 from=98:88:E0:70:F0:0C rssi=-43 missed=1811
+17:26:41.454 hub: # gesture up
+17:26:42.353 hub: gesture seq=1815 gesture=5 from=98:88:E0:70:F0:0C rssi=-44 missed=1811
+17:26:42.354 hub: # gesture right
+17:26:44.202 hub: gesture seq=2003 gesture=3 from=98:88:E0:70:F0:0C rssi=-44 missed=1811
+17:26:44.203 hub: # gesture down
+17:26:44.864 hub: gesture seq=2072 gesture=5 from=98:88:E0:70:F0:0C rssi=-46 missed=1811
+17:26:44.864 hub: # gesture right
+17:26:46.864 hub: gesture seq=2275 gesture=2 from=98:88:E0:70:F0:0C rssi=-49 missed=1811
+17:26:46.864 hub: # gesture up
+17:26:48.723 hub: gesture seq=2463 gesture=5 from=98:88:E0:70:F0:0C rssi=-41 missed=1811
+17:26:48.724 hub: # gesture right
+17:26:50.653 hub: gesture seq=2660 gesture=4 from=98:88:E0:70:F0:0C rssi=-37 missed=1811
+17:26:50.653 hub: # gesture left
+17:26:51.564 hub: gesture seq=2753 gesture=4 from=98:88:E0:70:F0:0C rssi=-46 missed=1811
+17:26:51.565 hub: # gesture left
+17:27:00.903 hub: gesture seq=153 gesture=3 from=98:88:E0:70:F0:0C rssi=-33 missed=1811
+17:27:00.903 hub: # gesture down
+17:27:01.563 hub: gesture seq=220 gesture=3 from=98:88:E0:70:F0:0C rssi=-35 missed=1811
+17:27:01.564 hub: # gesture down

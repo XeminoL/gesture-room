@@ -1,0 +1,178 @@
+17:33:58 gesture seq=2020 gesture=2 from=98:88:E0:70:F0:0C rssi=-47 missed=1947
+17:33:58 # gesture up
+17:34:03 gesture seq=2535 gesture=5 from=98:88:E0:70:F0:0C rssi=-42 missed=1949
+17:34:03 # gesture right
+17:34:18 gesture seq=4033 gesture=2 from=98:88:E0:70:F0:0C rssi=-39 missed=1969
+17:34:18 # gesture up
+17:34:22 gesture seq=4439 gesture=5 from=98:88:E0:70:F0:0C rssi=-41 missed=1969
+17:34:22 # gesture right
+17:34:26 gesture seq=4820 gesture=5 from=98:88:E0:70:F0:0C rssi=-40 missed=1969
+17:34:26 # gesture right
+17:34:28 gesture seq=5062 gesture=5 from=98:88:E0:70:F0:0C rssi=-42 missed=1969
+17:34:28 # gesture right
+17:34:31 gesture seq=5297 gesture=3 from=98:88:E0:70:F0:0C rssi=-43 missed=1969
+17:34:31 # gesture down
+17:34:35 gesture seq=5690 gesture=5 from=98:88:E0:70:F0:0C rssi=-37 missed=1969
+17:34:35 # gesture right
+17:34:36 gesture seq=5883 gesture=2 from=98:88:E0:70:F0:0C rssi=-38 missed=1972
+17:34:36 # gesture up
+17:34:38 gesture seq=6084 gesture=5 from=98:88:E0:70:F0:0C rssi=-38 missed=1972
+17:34:38 # gesture right
+17:34:40 gesture seq=6276 gesture=3 from=98:88:E0:70:F0:0C rssi=-37 missed=1972
+17:34:40 # gesture down
+17:34:41 gesture seq=6366 gesture=3 from=98:88:E0:70:F0:0C rssi=-39 missed=1972
+17:34:41 # gesture down
+17:34:45 gesture seq=6767 gesture=5 from=98:88:E0:70:F0:0C rssi=-39 missed=1973
+17:34:45 # gesture right
+17:34:48 gesture seq=7081 gesture=3 from=98:88:E0:70:F0:0C rssi=-46 missed=1973
+17:34:48 # gesture down
+17:34:50 gesture seq=7234 gesture=3 from=98:88:E0:70:F0:0C rssi=-47 missed=1973
+17:34:50 # gesture down
+17:34:51 gesture seq=7309 gesture=3 from=98:88:E0:70:F0:0C rssi=-50 missed=1973
+17:34:51 # gesture down
+17:34:54 gesture seq=7610 gesture=2 from=98:88:E0:70:F0:0C rssi=-45 missed=1973
+17:34:54 # gesture up
+17:34:56 gesture seq=7839 gesture=5 from=98:88:E0:70:F0:0C rssi=-45 missed=1974
+17:34:56 # gesture right
+17:35:12 gesture seq=490 gesture=3 from=98:88:E0:70:F0:0C rssi=-48 missed=1974
+17:35:12 # gesture down
+17:35:15 gesture seq=782 gesture=3 from=98:88:E0:70:F0:0C rssi=-47 missed=1974
+17:35:15 # gesture down
+17:35:15 gesture seq=855 gesture=3 from=98:88:E0:70:F0:0C rssi=-45 missed=1974
+17:35:15 # gesture down
+17:35:23 gesture seq=1591 gesture=3 from=98:88:E0:70:F0:0C rssi=-50 missed=1974
+17:35:23 # gesture down
+17:35:29 gesture seq=2266 gesture=4 from=98:88:E0:70:F0:0C rssi=-49 missed=1974
+17:35:29 # gesture left
+17:35:33 gesture seq=2688 gesture=3 from=98:88:E0:70:F0:0C rssi=-48 missed=1974
+17:35:33 # gesture down
+17:35:35 gesture seq=2862 gesture=3 from=98:88:E0:70:F0:0C rssi=-44 missed=1974
+17:35:35 # gesture down
+17:35:36 gesture seq=2945 gesture=3 from=98:88:E0:70:F0:0C rssi=-46 missed=1974
+17:35:36 # gesture down
+17:35:37 gesture seq=3032 gesture=3 from=98:88:E0:70:F0:0C rssi=-46 missed=1974
+17:35:37 # gesture down
+17:35:39 gesture seq=3235 gesture=3 from=98:88:E0:70:F0:0C rssi=-53 missed=1974
+17:35:39 # gesture down
+17:35:40 gesture seq=3316 gesture=3 from=98:88:E0:70:F0:0C rssi=-49 missed=1974
+17:35:40 # gesture down
+17:35:41 gesture seq=3473 gesture=2 from=98:88:E0:70:F0:0C rssi=-48 missed=1974
+17:35:41 # gesture up
+17:35:45 gesture seq=3908 gesture=2 from=98:88:E0:70:F0:0C rssi=-51 missed=1975
+17:35:45 # gesture up
+17:35:48 gesture seq=4138 gesture=3 from=98:88:E0:70:F0:0C rssi=-51 missed=1975
+17:35:48 # gesture down
+17:35:49 gesture seq=4224 gesture=3 from=98:88:E0:70:F0:0C rssi=-50 missed=1975
+17:35:49 # gesture down
+17:35:59 gesture seq=121 gesture=3 from=98:88:E0:70:F0:0C rssi=-50 missed=1975
+17:35:59 # gesture down
+17:36:02 gesture seq=452 gesture=2 from=98:88:E0:70:F0:0C rssi=-50 missed=1975
+17:36:02 # gesture up
+17:36:05 gesture seq=678 gesture=3 from=98:88:E0:70:F0:0C rssi=-45 missed=1975
+17:36:05 # gesture down
+17:36:07 gesture seq=870 gesture=3 from=98:88:E0:70:F0:0C rssi=-42 missed=1976
+17:36:07 # gesture down
+17:36:09 gesture seq=1111 gesture=3 from=98:88:E0:70:F0:0C rssi=-46 missed=1976
+17:36:09 # gesture down
+17:36:20 gesture seq=402 gesture=2 from=98:88:E0:70:F0:0C rssi=-44 missed=1976
+17:36:20 # gesture up
+17:36:22 gesture seq=582 gesture=3 from=98:88:E0:70:F0:0C rssi=-45 missed=1977
+17:36:22 # gesture down
+17:36:23 gesture seq=758 gesture=3 from=98:88:E0:70:F0:0C rssi=-48 missed=1977
+17:36:23 # gesture down
+17:36:25 gesture seq=887 gesture=2 from=98:88:E0:70:F0:0C rssi=-47 missed=1977
+17:36:25 # gesture up
+17:36:26 gesture seq=1044 gesture=3 from=98:88:E0:70:F0:0C rssi=-45 missed=1977
+17:36:26 # gesture down
+17:36:35 gesture seq=1903 gesture=5 from=98:88:E0:70:F0:0C rssi=-50 missed=1977
+17:36:35 # gesture right
+17:36:38 gesture seq=2229 gesture=5 from=98:88:E0:70:F0:0C rssi=-44 missed=1978
+17:36:38 # gesture right
+17:36:40 gesture seq=2420 gesture=2 from=98:88:E0:70:F0:0C rssi=-44 missed=1978
+17:36:40 # gesture up
+17:36:48 gesture seq=3227 gesture=5 from=98:88:E0:70:F0:0C rssi=-47 missed=1978
+17:36:48 # gesture right
+17:37:03 gesture seq=4805 gesture=2 from=98:88:E0:70:F0:0C rssi=-45 missed=1979
+17:37:03 # gesture up
+17:37:37 gesture seq=97 gesture=2 from=98:88:E0:70:F0:0C rssi=-44 missed=1981
+17:37:37 # gesture up
+17:37:39 gesture seq=257 gesture=3 from=98:88:E0:70:F0:0C rssi=-45 missed=1981
+17:37:39 # gesture down
+17:37:40 gesture seq=342 gesture=3 from=98:88:E0:70:F0:0C rssi=-45 missed=1981
+17:37:40 # gesture down
+17:37:41 gesture seq=450 gesture=2 from=98:88:E0:70:F0:0C rssi=-47 missed=1982
+17:37:41 # gesture up
+17:37:42 gesture seq=563 gesture=3 from=98:88:E0:70:F0:0C rssi=-49 missed=1982
+17:37:42 # gesture down
+17:37:45 gesture seq=864 gesture=3 from=98:88:E0:70:F0:0C rssi=-49 missed=1982
+17:37:45 # gesture down
+17:37:48 gesture seq=1188 gesture=4 from=98:88:E0:70:F0:0C rssi=-45 missed=1982
+17:37:48 # gesture left
+17:37:49 gesture seq=1262 gesture=5 from=98:88:E0:70:F0:0C rssi=-50 missed=1982
+17:37:49 # gesture right
+17:37:50 gesture seq=1419 gesture=3 from=98:88:E0:70:F0:0C rssi=-45 missed=1982
+17:37:50 # gesture down
+17:38:01 gesture seq=57 gesture=4 from=98:88:E0:70:F0:0C rssi=-45 missed=1982
+17:38:01 # gesture left
+17:38:04 gesture seq=374 gesture=3 from=98:88:E0:70:F0:0C rssi=-46 missed=1982
+17:38:04 # gesture down
+17:38:15 gesture seq=92 gesture=5 from=98:88:E0:70:F0:0C rssi=-45 missed=1982
+17:38:15 # gesture right
+17:38:17 gesture seq=294 gesture=3 from=98:88:E0:70:F0:0C rssi=-42 missed=1982
+17:38:17 # gesture down
+17:38:21 gesture seq=720 gesture=3 from=98:88:E0:70:F0:0C rssi=-46 missed=1982
+17:38:21 # gesture down
+17:38:24 gesture seq=1031 gesture=3 from=98:88:E0:70:F0:0C rssi=-47 missed=1982
+17:38:24 # gesture down
+17:38:26 gesture seq=1233 gesture=3 from=98:88:E0:70:F0:0C rssi=-47 missed=1982
+17:38:26 # gesture down
+17:38:27 gesture seq=1336 gesture=2 from=98:88:E0:70:F0:0C rssi=-43 missed=1982
+17:38:27 # gesture up
+17:38:28 gesture seq=1479 gesture=3 from=98:88:E0:70:F0:0C rssi=-43 missed=1982
+17:38:28 # gesture down
+17:38:30 gesture seq=1626 gesture=3 from=98:88:E0:70:F0:0C rssi=-53 missed=1982
+17:38:30 # gesture down
+17:38:31 gesture seq=1775 gesture=3 from=98:88:E0:70:F0:0C rssi=-48 missed=1982
+17:38:31 # gesture down
+17:38:33 gesture seq=1976 gesture=3 from=98:88:E0:70:F0:0C rssi=-50 missed=1982
+17:38:33 # gesture down
+17:38:36 gesture seq=2232 gesture=2 from=98:88:E0:70:F0:0C rssi=-47 missed=1982
+17:38:36 # gesture up
+17:38:48 gesture seq=453 gesture=2 from=98:88:E0:70:F0:0C rssi=-56 missed=1982
+17:38:48 # gesture up
+17:38:48 gesture seq=526 gesture=3 from=98:88:E0:70:F0:0C rssi=-51 missed=1983
+17:38:48 # gesture down
+17:38:50 gesture seq=693 gesture=3 from=98:88:E0:70:F0:0C rssi=-52 missed=1983
+17:38:50 # gesture down
+17:38:51 gesture seq=830 gesture=2 from=98:88:E0:70:F0:0C rssi=-56 missed=1983
+17:38:51 # gesture up
+17:38:54 gesture seq=1073 gesture=3 from=98:88:E0:70:F0:0C rssi=-53 missed=1983
+17:38:54 # gesture down
+17:38:55 gesture seq=1197 gesture=3 from=98:88:E0:70:F0:0C rssi=-67 missed=1985
+17:38:55 # gesture down
+17:38:56 gesture seq=1342 gesture=3 from=98:88:E0:70:F0:0C rssi=-54 missed=1986
+17:38:56 # gesture down
+17:38:58 gesture seq=1509 gesture=2 from=98:88:E0:70:F0:0C rssi=-58 missed=1989
+17:38:58 # gesture up
+17:39:00 gesture seq=1767 gesture=3 from=98:88:E0:70:F0:0C rssi=-52 missed=1989
+17:39:00 # gesture down
+17:39:23 gesture seq=1166 gesture=5 from=98:88:E0:70:F0:0C rssi=-34 missed=1994
+17:39:23 # gesture right
+17:39:25 gesture seq=1374 gesture=2 from=98:88:E0:70:F0:0C rssi=-54 missed=1994
+17:39:25 # gesture up
+17:39:27 gesture seq=1534 gesture=3 from=98:88:E0:70:F0:0C rssi=-42 missed=1996
+17:39:27 # gesture down
+17:39:44 gesture seq=3306 gesture=2 from=98:88:E0:70:F0:0C rssi=-44 missed=2001
+17:39:44 # gesture up
+17:39:50 gesture seq=3885 gesture=2 from=98:88:E0:70:F0:0C rssi=-45 missed=2003
+17:39:50 # gesture up
+17:39:51 gesture seq=4008 gesture=4 from=98:88:E0:70:F0:0C rssi=-44 missed=2003
+17:39:51 # gesture left
+17:39:54 gesture seq=4251 gesture=3 from=98:88:E0:70:F0:0C rssi=-42 missed=2003
+17:39:54 # gesture down
+17:39:57 gesture seq=4527 gesture=3 from=98:88:E0:70:F0:0C rssi=-41 missed=2004
+17:39:57 # gesture down
+17:39:58 gesture seq=4715 gesture=3 from=98:88:E0:70:F0:0C rssi=-47 missed=2004
+17:39:58 # gesture down
+17:40:00 gesture seq=4903 gesture=3 from=98:88:E0:70:F0:0C rssi=-43 missed=2004
+17:40:00 # gesture down
