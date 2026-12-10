@@ -18,13 +18,17 @@ constexpr uint32_t BOOT_DELAY_MS = 1000;
 constexpr uint8_t HEARTBEAT_COPIES = 1;
 constexpr uint8_t GESTURE_COPIES = 3;
 constexpr uint8_t STREAM_SEGMENT = 0;
-constexpr float CONFIDENCE_THRESHOLD = 0.6f;
+constexpr float CONFIDENCE_THRESHOLD = 0.9f;
+// one command per motion: ignore what follows a sent gesture for a moment
+constexpr uint32_t GESTURE_COOLDOWN_MS = 700;
 constexpr int IDLE_LABEL = 0;
 
 uint32_t nextSampleUs = 0;
 uint32_t nextHeartbeatMs = 0;
 uint32_t nextRetryMs = 0;
 bool streaming = false;
+bool hasSentGesture = false;
+uint32_t lastGestureMs = 0;
 
 void sendHeartbeatIfDue() {
   if (static_cast<int32_t>(millis() - nextHeartbeatMs) < 0) {
@@ -45,6 +49,11 @@ void classifyMotion() {
   if (result.label == IDLE_LABEL || result.confidence < CONFIDENCE_THRESHOLD) {
     return;
   }
+  if (hasSentGesture && millis() - lastGestureMs < GESTURE_COOLDOWN_MS) {
+    return;
+  }
+  hasSentGesture = true;
+  lastGestureMs = millis();
   uint8_t gesture = static_cast<uint8_t>(result.label);
   if (!sendLinkPacket(LINK_GESTURE, gesture, GESTURE_COPIES)) {
     logWithoutBlocking("# gesture send failed\n");
