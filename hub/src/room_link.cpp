@@ -51,7 +51,8 @@ void onBrokerMessage(char *topic, uint8_t *payload, unsigned int length) {
     return;
   }
   if (stateHandler != nullptr) {
-    stateHandler(state["lightOn"].as<bool>(), state["fanLevel"].as<int>());
+    float temperature = state["temperature"].is<float>() ? state["temperature"].as<float>() : NAN;
+    stateHandler(state["lightOn"].as<bool>(), state["fanLevel"].as<int>(), temperature);
   }
 }
 
@@ -108,7 +109,11 @@ void updateRoomLink() {
   }
 }
 
-bool publishGesture(uint8_t gesture) {
+bool roomLinkConnected() {
+  return broker.connected();
+}
+
+bool publishGesture(uint8_t gesture, const char *source) {
   const char *action = actionName(gesture);
   if (action == nullptr || !broker.connected()) {
     return false;
@@ -119,6 +124,7 @@ bool publishGesture(uint8_t gesture) {
   JsonDocument event;
   event["action"] = action;
   event["id"] = id;
+  event["source"] = source;
   char body[128];
   size_t length = serializeJson(event, body, sizeof(body));
   return broker.publish(EVENT_TOPIC, reinterpret_cast<const uint8_t *>(body), length);

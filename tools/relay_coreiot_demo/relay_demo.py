@@ -183,7 +183,8 @@ def worker(cloud, relay, inbox, stop, ready, feedback=None):
                                        **gesture_info,
                                        'simulated': True, 'temperatureSource': 'laptop-demo'})
             if feedback:
-                feedback(states)
+                # the hub's web page shows the temperature and raises its own high-temperature alert
+                feedback({**states, 'temperature': temperature})
         log('startup_relays_off', **states)
         publish()
         log('cloud_connected', temperature=temperature, **states)
@@ -300,7 +301,8 @@ def main():
     def feedback(states):
         if mqtt_client and mqtt_client.is_connected():
             mqtt_client.publish('gesture-room/sim/state', json.dumps({'state': {
-                'lightOn': states['relay2'], 'fanLevel': states['fanLevel']}}), qos=1, retain=True)
+                'lightOn': states['relay2'], 'fanLevel': states['fanLevel'],
+                'temperature': states.get('temperature')}}), qos=1, retain=True)
     bridge = threading.Thread(target=worker, args=(cloud, relay, inbox, stop, ready, feedback))
     bridge.start()
     try:

@@ -6,6 +6,7 @@
 #include "gesture_link.h"
 #include "ota.h"
 #include "room_link.h"
+#include "web_panel.h"
 #include "secrets.h"
 
 constexpr uint32_t WIFI_CONNECT_TIMEOUT_MS = 15000;
@@ -182,9 +183,10 @@ void updateBlink() {
 }
 
 // the LED follows the light state the gateway reports
-void onRoomState(bool light, int fanLevel) {
+void onRoomState(bool light, int fanLevel, float temperature) {
   Serial.printf("# room light=%s fan=%d\n", light ? "on" : "off", fanLevel);
   roomLightOn = light;
+  notePanelRoomState(light, fanLevel, temperature);
   if (blinkStepsLeft == 0) {
     lightOn = light;
     digitalWrite(LIGHT_PIN, lightOn ? HIGH : LOW);
@@ -193,10 +195,15 @@ void onRoomState(bool light, int fanLevel) {
 
 void applyGesture(uint8_t gesture) {
   bool sent = publishGesture(gesture);
+  notePanelGesture(gestureName(gesture), sent);
   Serial.printf("# gesture %s%s\n", gestureName(gesture), sent ? " published" : ", mqtt offline");
   lightOn = false;
   blinkStepsLeft = 2 * BLINK_COUNT;
   nextBlinkMs = millis();
+}
+
+bool sendWebCommand(uint8_t gesture) {
+  return publishGesture(gesture, "web");
 }
 
 void handlePacket(const ReceivedPacket &received) {
@@ -214,6 +221,7 @@ void handlePacket(const ReceivedPacket &received) {
   }
   countMissed(packet.sequence);
   printLinkPacket(received, packet);
+  notePanelWandPacket(received.rssi, missedPackets);
   if (packet.kind == LINK_GESTURE) {
     applyGesture(packet.gesture);
   }
@@ -232,6 +240,7 @@ void setup() {
     Serial.println("# radio start failed");
   }
   startRoomLink(onRoomState);
+  startWebPanel(sendWebCommand);
   if (WiFi.status() == WL_CONNECTED) {
     reportFirmware();
   }
@@ -240,6 +249,7 @@ void setup() {
 void loop() {
   checkFirmwareIfDue();
   updateRoomLink();
+  updateWebPanel();
   handleSerialCommands();
   updateBlink();
   ReceivedPacket received;
