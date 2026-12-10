@@ -1,0 +1,160 @@
+{
+  "ruleChain": {
+    "name": "Gesture Room Relay - Simulated temperature",
+    "type": "CORE",
+    "root": false,
+    "debugMode": false,
+    "additionalInfo": {
+      "description": "Simulated temperature, physical relay 1. ON >=30C, OFF <=28C. Serial acknowledgement is required by the laptop bridge."
+    }
+  },
+  "metadata": {
+    "firstNodeIndex": 0,
+    "nodes": [
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbMsgTypeSwitchNode",
+        "name": "Message type",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {},
+        "additionalInfo": {
+          "layoutX": 200,
+          "layoutY": 180
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Save telemetry",
+        "debugMode": false,
+        "configurationVersion": 1,
+        "configuration": {
+          "defaultTTL": 0,
+          "useServerTs": false,
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          }
+        },
+        "additionalInfo": {
+          "layoutX": 480,
+          "layoutY": 60
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Temperature >= 30: ON",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var d = msg.values || msg;\nreturn msgType === \"POST_TELEMETRY_REQUEST\" &&\n    metadata.deviceName === \"Gesture Room Relay\" && d.simulated === true &&\n    typeof d.temperature === \"number\" && d.temperature >= 30 && d.fanLevel === 0;",
+          "tbelScript": "return false;"
+        },
+        "additionalInfo": {
+          "layoutX": 480,
+          "layoutY": 180
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Temperature <= 28: OFF",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "var d = msg.values || msg;\nreturn msgType === \"POST_TELEMETRY_REQUEST\" &&\n    metadata.deviceName === \"Gesture Room Relay\" && d.simulated === true &&\n    typeof d.temperature === \"number\" && d.temperature <= 28 && d.fanLevel > 0;",
+          "tbelScript": "return false;"
+        },
+        "additionalInfo": {
+          "layoutX": 480,
+          "layoutY": 330
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Relay 1 ON",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "metadata.oneway = \"true\";\nreturn {msg: {method: \"setRelay1\", params: true}, metadata: metadata, msgType: \"RPC_CALL_FROM_SERVER_TO_DEVICE\"};",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "layoutX": 790,
+          "layoutY": 180
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Relay 1 OFF",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "metadata.oneway = \"true\";\nreturn {msg: {method: \"setRelay1\", params: false}, metadata: metadata, msgType: \"RPC_CALL_FROM_SERVER_TO_DEVICE\"};",
+          "tbelScript": "return {msg: msg, metadata: metadata, msgType: msgType};"
+        },
+        "additionalInfo": {
+          "layoutX": 790,
+          "layoutY": 330
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.rpc.TbSendRPCRequestNode",
+        "name": "RPC to real relay",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "timeoutInSeconds": 15
+        },
+        "additionalInfo": {
+          "layoutX": 1080,
+          "layoutY": 250
+        }
+      }
+    ],
+    "connections": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "type": "Post telemetry"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 2,
+        "type": "Post telemetry"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 3,
+        "type": "Post telemetry"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 6,
+        "type": "RPC Request to Device"
+      },
+      {
+        "fromIndex": 2,
+        "toIndex": 4,
+        "type": "True"
+      },
+      {
+        "fromIndex": 3,
+        "toIndex": 5,
+        "type": "True"
+      },
+      {
+        "fromIndex": 4,
+        "toIndex": 6,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 5,
+        "toIndex": 6,
+        "type": "Success"
+      }
+    ],
+    "ruleChainConnections": null
+  }
+}
