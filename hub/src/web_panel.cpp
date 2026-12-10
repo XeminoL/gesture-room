@@ -89,7 +89,7 @@ async function refresh(){
  try{
   const s=await (await fetch('/api/state')).json();
   if(s.roomKnown){show('light',s.lightOn?'Bật':'Tắt',s.lightOn?'on':'off');show('fan',s.fanLevel?'Mức '+s.fanLevel:'Tắt',s.fanLevel?'on':'off')}
-  if(s.temperature!==null){show('temp',s.temperature.toFixed(1)+' °C',s.highTemperature?'bad':'on')}
+  if(s.temperature!==null){show('temp',s.temperature.toFixed(1)+' °C',s.highTemperature?'bad':'on')}else{show('temp','-','off')}
   $('alert').hidden=!s.highTemperature;
   $('alert').textContent='Cảnh báo: nhiệt độ cao ('+(s.temperature??0).toFixed(1)+' °C, ngưỡng '+s.highLimit+' °C)';
   show('wand',s.wandOnline?'Đã nối · '+s.rssi+' dBm':'Mất kết nối',s.wandOnline?'on':'bad');
@@ -224,10 +224,12 @@ void notePanelGesture(const char *name, bool published) {
 }
 
 void notePanelTemperature(float temperature) {
+  roomTemperature = temperature;
+  // no reading from the gateway: show nothing rather than an old number
   if (isnan(temperature)) {
+    highTemperature = false;
     return;
   }
-  roomTemperature = temperature;
   // two thresholds so a reading hovering around 30 °C does not flood the log
   if (!highTemperature && temperature >= HIGH_TEMPERATURE_C) {
     highTemperature = true;
