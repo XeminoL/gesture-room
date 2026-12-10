@@ -24,6 +24,9 @@ constexpr uint32_t GESTURE_COOLDOWN_MS = 700;
 // one circle takes longer than 0.55 s and one flick less than 1.2 s (100 Hz samples)
 constexpr size_t CIRCLE_MIN_SAMPLES = 55;
 constexpr size_t FLICK_MAX_SAMPLES = 120;
+// a long flick is often the end of a circle, so it has to be a confident one
+constexpr size_t FLICK_LONG_SAMPLES = 90;
+constexpr float FLICK_LONG_MIN_CONFIDENCE = 0.9f;
 constexpr int CIRCLE_LABEL = 1;
 constexpr int FLICK_LABEL = 2;
 constexpr int IDLE_LABEL = 0;
@@ -56,7 +59,8 @@ void classifyMotion() {
   }
   size_t samples = gestureSampleCount();
   if ((result.label == CIRCLE_LABEL && samples < CIRCLE_MIN_SAMPLES) ||
-      (result.label == FLICK_LABEL && samples > FLICK_MAX_SAMPLES)) {
+      (result.label == FLICK_LABEL && samples > FLICK_MAX_SAMPLES) ||
+      (result.label == FLICK_LABEL && samples > FLICK_LONG_SAMPLES && result.confidence < FLICK_LONG_MIN_CONFIDENCE)) {
     return;
   }
   if (hasSentGesture && millis() - lastGestureMs < GESTURE_COOLDOWN_MS) {
