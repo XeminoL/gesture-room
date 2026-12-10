@@ -43,6 +43,29 @@ $gesturePython = Join-Path $env:LOCALAPPDATA 'GestureRoom\venv\Scripts\python.ex
 
 Broker thử chỉ lắng nghe trên `127.0.0.1:1884`. Gateway nhận `gesture-room/sim/event` (mỗi cử chỉ có `id`), nhận JSON định dạng Tasmota từ `gesture-room/sim/tasmota/SENSOR`, công bố trạng thái ở `gesture-room/sim/state` và lệnh ra mô phỏng ở `gesture-room/sim/command`. Với ESP32-C3 relay thật, còn cần kiểm tra Tasmota, mẫu JSON DHT20 thực tế, broker trong mạng lab và cách mạch nhận lệnh. [Tài liệu tích hợp Tasmota](https://coreiot.io/docs/) · [Tài liệu cảm biến AHT2x](https://tasmota.github.io/docs/AHT2x/)
 
+### Chạy với hub và relay thật
+
+Laptop phát hotspot Windows (địa chỉ mặc định của laptop trên hotspot là `192.168.137.1`). Hub YoloUNO vào hotspot này, nên hub coi địa chỉ gateway Wi-Fi của nó là broker và gửi cử chỉ tới cổng 1884. Broker phải nghe trên địa chỉ hotspot, không chỉ `127.0.0.1`.
+
+Mở cổng 1884 một lần, trong PowerShell chạy bằng quyền Administrator:
+
+```powershell
+New-NetFirewallRule -DisplayName "Gesture Room MQTT" -Direction Inbound -Protocol TCP -LocalPort 1884 -Action Allow
+```
+
+Trên mạch relay Tasmota (ESP32-C3), vào Configuration → MQTT: Host `192.168.137.1`, Port `1884`, Topic `relay4`. Trong Console gõ `TelePeriod 10` để mạch gửi nhiệt độ mỗi 10 giây.
+
+```powershell
+# Cửa sổ 1
+& $gesturePython tools/room_gateway.py --broker --bind 192.168.137.1
+# Cửa sổ 2
+& $gesturePython tools/room_gateway.py --local-host 192.168.137.1 --tasmota-topic relay4 --auto-fan
+```
+
+Hub in `# mqtt connected to 192.168.137.1:1884` khi đã nối được. Mỗi cử chỉ hub gửi `{"action": "circle" | "flick", "id": "gesture-hub-<mac>-<số khởi động>-<thứ tự>"}` lên `gesture-room/sim/event`, rồi theo dõi `gesture-room/sim/state` để đèn LED trên hub (GPIO48) bật tắt theo trạng thái đèn của phòng.
+
+Gateway điều khiển relay theo trạng thái phòng: relay 1 là đèn, relay 2, 3, 4 là quạt mức 1, 2, 3 (mỗi lúc chỉ một relay quạt bật, relay cũ tắt trước). Gateway đọc nhiệt độ từ `tele/relay4/SENSOR`.
+
 ## CoreIOT (T15, T11, T12, T13)
 
 Gateway tên **Gesture Room Laptop Gateway** bật tùy chọn **Is gateway**. Thiết bị con tên **Gesture Room Simulator**, dùng hồ sơ **Gesture Room Simulation**. Dashboard **Gesture Room · Mô phỏng** đọc `temperature`, `humidity`, `lightOn`, `fanLevel`, `highTemperature`.

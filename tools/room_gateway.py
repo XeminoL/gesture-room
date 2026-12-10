@@ -37,13 +37,22 @@ def publish(client, topic, data, *, retain=False):
     return client.publish(topic, json.dumps(data, allow_nan=False), qos=1, retain=retain)
 
 
+def drive_relays(client, tasmota_topic, state):
+    """Relay 1 is the light; relays 2-4 are fan levels 1-3, at most one of them on."""
+    commands = [(f"cmnd/{tasmota_topic}/POWER1", state["lightOn"])]
+    fan = [(f"cmnd/{tasmota_topic}/POWER{level + 1}", state["fanLevel"] == level) for level in (1, 2, 3)]
+    # switch the old fan relay off before the new one comes on
+    for topic, on in sorted(commands + fan, key=lambda entry: entry[1]):
+        client.publish(topic, "ON" if on else "OFF", qos=1)
+
+
 def process_local(store, message, *, auto_fan):
     if message.retain:
         return
     event = json.loads(message.payload)
     if not isinstance(event, dict):
         raise ValueError("Expected a JSON event object")
-    if message.topic == LOCAL_SENSOR:
+    if message.topic.endswith("/SENSOR"):
         if event.get("TempUnit", "C") != "C":
             raise ValueError("Expected Celsius in the Tasmota reading")
         for name, sensor in event.items():
@@ -150,8 +159,11 @@ def bridge(args, token):
     clients = {}
     try:
         if args.local_host:
+            topics = (LOCAL_EVENT, LOCAL_SENSOR)
+            if args.tasmota_topic:
+                topics += (f"tele/{args.tasmota_topic}/SENSOR",)
             clients["Local"] = make_client(
-                "Local", inbox, (LOCAL_EVENT, LOCAL_SENSOR), host=args.local_host, port=args.local_port
+                "Local", inbox, topics, host=args.local_host, port=args.local_port
             )
         if args.core_host:
             clients["CoreIOT"] = make_client(
@@ -167,6 +179,8 @@ def bridge(args, token):
                     if name == "CoreIOT":
                         publish(client, CORE_CONNECT, {"device": DEMO_DEVICE})
                     send_state(client, name, store.latest(), snapshot=True)
+                    if name == "Local" and args.tasmota_topic:
+                        drive_relays(client, args.tasmota_topic, store.latest()["state"])
                     print(f"{name}: MQTT connected", flush=True)
                 elif name == "CoreIOT":
                     process_rpc(store, client, message)
@@ -187,9 +201,11 @@ def bridge(args, token):
                     event["state"][key] != previous["state"][key] for key in keys
                 ):
                     publish(local, LOCAL_COMMAND, {
-                        "eventId": event["id"], "simulated": True,
+                        "eventId": event["id"], "simulated": not args.tasmota_topic,
                         **{key: event["state"][key] for key in keys},
                     })
+                    if args.tasmota_topic:
+                        drive_relays(local, args.tasmota_topic, event["state"])
                 print(f'#{event["id"]} {event["source"]}/{event["action"]} '
                       f'{json.dumps(event["state"])}', flush=True)
                 previous = event
@@ -199,15 +215,15 @@ def bridge(args, token):
             client.loop_stop()
 
 
-async def run_broker(port):
+async def run_broker(host, port):
     from amqtt.broker import Broker
 
     broker = Broker({
-        "listeners": {"default": {"type": "tcp", "bind": f"127.0.0.1:{port}"}},
+        "listeners": {"default": {"type": "tcp", "bind": f"{host}:{port}"}},
         "plugins": {"amqtt.plugins.authentication.AnonymousAuthPlugin": {"allow_anonymous": True}},
     })
     await broker.start()
-    print(f"Demo MQTT broker listening on 127.0.0.1:{port}. Ctrl+C to stop.", flush=True)
+    print(f"Demo MQTT broker listening on {host}:{port}. Ctrl+C to stop.", flush=True)
     try:
         await asyncio.Event().wait()
     finally:
@@ -237,6 +253,9 @@ def main():
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     parser.add_argument("--local-host", help="Local broker, e.g. 127.0.0.1")
     parser.add_argument("--local-port", type=int, default=1884)
+    parser.add_argument("--bind", default="127.0.0.1",
+                        help="Broker address; use the hotspot address (e.g. 192.168.137.1) so the hub can reach it")
+    parser.add_argument("--tasmota-topic", help="Tasmota device topic; drives its relays and reads its sensor")
     parser.add_argument("--core-host", help="CoreIOT MQTT host from the gateway device's connection dialog")
     parser.add_argument("--core-port", type=int, help="MQTT port (default: 8883 TLS or 1883 plain)")
     parser.add_argument("--core-plain", action="store_true",
@@ -249,7 +268,7 @@ def main():
         args.core_port = 1883 if args.core_plain else 8883
     try:
         if args.broker:
-            asyncio.run(run_broker(args.local_port))
+            asyncio.run(run_broker(args.bind, args.local_port))
         elif args.inject:
             if args.inject == "tasmota":
                 topic, event = LOCAL_SENSOR, {
