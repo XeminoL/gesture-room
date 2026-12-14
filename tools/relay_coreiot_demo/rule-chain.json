@@ -111,6 +111,20 @@
           "layoutX": 1080,
           "layoutY": 250
         }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.profile.TbDeviceProfileNode",
+        "name": "Profile alarm rules",
+        "debugMode": false,
+        "configurationVersion": 0,
+        "configuration": {
+          "persistAlarmRulesState": false,
+          "fetchAlarmRulesStateOnStart": false
+        },
+        "additionalInfo": {
+          "layoutX": 480,
+          "layoutY": 470
+        }
       }
     ],
     "connections": [
@@ -153,6 +167,11 @@
         "fromIndex": 5,
         "toIndex": 6,
         "type": "Success"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 7,
+        "type": "Post telemetry"
       }
     ],
     "ruleChainConnections": null

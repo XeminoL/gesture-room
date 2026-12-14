@@ -181,6 +181,7 @@ def worker(cloud, relay, inbox, stop, ready, feedback=None):
         def publish():
             cloud.request('telemetry', {'temperature': temperature, **states,
                                        **gesture_info,
+                                       'highTemperature': temperature >= 30,
                                        'simulated': True, 'temperatureSource': 'laptop-demo'})
             if feedback:
                 # the hub's web page shows the temperature and raises its own high-temperature alert
