@@ -1,0 +1,459 @@
+14:04:30 heartbeat seq=148762 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=3
+14:04:31 heartbeat seq=148863 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=5
+14:04:32 # room light=off fan=0
+14:04:32 heartbeat seq=148964 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=7
+14:04:33 heartbeat seq=149065 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=7
+14:04:34 gesture seq=149110 gesture=2 from=98:88:E0:70:F0:0C rssi=-56 missed=8
+14:04:34 # event Wand: flick
+14:04:34 # gesture flick published
+14:04:34 heartbeat seq=149167 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=8
+14:04:34 # room light=off fan=1
+14:04:34 # event Quạt mức 1
+14:04:35 heartbeat seq=149268 gesture=0 from=98:88:E0:70:F0:0C rssi=-57 missed=8
+14:04:36 heartbeat seq=149369 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=9
+14:04:37 heartbeat seq=149470 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=10
+14:04:38 heartbeat seq=149571 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=10
+14:04:39 heartbeat seq=149672 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=10
+14:04:40 gesture seq=149691 gesture=2 from=98:88:E0:70:F0:0C rssi=-50 missed=10
+14:04:40 # event Wand: flick
+14:04:40 # gesture flick published
+14:04:40 # room light=off fan=2
+14:04:40 # event Quạt mức 2
+14:04:40 heartbeat seq=149774 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=10
+14:04:41 gesture seq=149859 gesture=1 from=98:88:E0:70:F0:0C rssi=-50 missed=10
+14:04:41 # event Wand: circle
+14:04:41 # gesture circle published
+14:04:41 heartbeat seq=149876 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=10
+14:04:42 # room light=on fan=2
+14:04:42 # event Đèn bật
+14:04:42 heartbeat seq=149978 gesture=0 from=98:88:E0:70:F0:0C rssi=-47 missed=10
+14:04:43 heartbeat seq=150078 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=12
+14:04:44 heartbeat seq=150180 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=12
+14:04:45 heartbeat seq=150280 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=12
+14:04:46 heartbeat seq=150382 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=13
+14:04:47 gesture seq=150435 gesture=2 from=98:88:E0:70:F0:0C rssi=-49 missed=13
+14:04:47 # event Wand: flick
+14:04:47 # gesture flick published
+14:04:47 heartbeat seq=150483 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=13
+14:04:48 # room light=on fan=3
+14:04:48 # event Quạt mức 3
+14:04:48 heartbeat seq=150585 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=13
+14:04:49 heartbeat seq=150686 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=13
+14:04:50 gesture seq=150783 gesture=2 from=98:88:E0:70:F0:0C rssi=-50 missed=13
+14:04:50 # event Wand: flick
+14:04:50 # gesture flick published
+14:04:50 heartbeat seq=150788 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=13
+14:04:51 # room light=on fan=0
+14:04:51 # event Quạt tắt
+14:04:51 heartbeat seq=150889 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=13
+14:04:52 heartbeat seq=150990 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=13
+14:04:53 heartbeat seq=151091 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=13
+14:04:54 gesture seq=151182 gesture=1 from=98:88:E0:70:F0:0C rssi=-51 missed=13
+14:04:54 # event Wand: circle
+14:04:54 # gesture circle published
+14:04:54 heartbeat seq=151193 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=13
+14:04:55 # room light=off fan=0
+14:04:55 # event Đèn tắt
+14:04:55 heartbeat seq=151294 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=13
+14:04:57 heartbeat seq=151395 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=13
+14:04:57 heartbeat seq=151496 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=13
+14:04:58 heartbeat seq=151597 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=13
+14:04:59 heartbeat seq=151698 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=13
+14:05:00 heartbeat seq=151799 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=13
+14:05:01 heartbeat seq=151900 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=14
+14:05:02 heartbeat seq=152002 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=14
+14:05:03 heartbeat seq=152102 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=14
+14:05:04 heartbeat seq=152204 gesture=0 from=98:88:E0:70:F0:0C rssi=-47 missed=14
+14:05:05 # room light=off fan=0
+14:05:05 heartbeat seq=152304 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=14
+14:05:06 heartbeat seq=152406 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=14
+14:05:07 heartbeat seq=152506 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=14
+14:05:08 heartbeat seq=152608 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=14
+14:05:09 heartbeat seq=152709 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=14
+14:05:10 heartbeat seq=152810 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=14
+14:05:11 heartbeat seq=152911 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=15
+14:05:12 heartbeat seq=153012 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=16
+14:05:13 heartbeat seq=153113 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=16
+14:05:14 heartbeat seq=153214 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=16
+14:05:15 heartbeat seq=153315 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=20
+14:05:15 # room light=off fan=0
+14:05:16 heartbeat seq=153416 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=20
+14:05:17 heartbeat seq=153517 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=21
+14:05:18 heartbeat seq=153618 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=22
+14:05:19 heartbeat seq=153719 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=22
+14:05:20 heartbeat seq=153820 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=23
+14:05:21 heartbeat seq=153921 gesture=0 from=98:88:E0:70:F0:0C rssi=-65 missed=24
+14:05:22 heartbeat seq=154023 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=24
+14:05:23 heartbeat seq=154123 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=24
+14:05:24 heartbeat seq=154225 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=24
+14:05:25 # room light=off fan=0
+14:05:25 heartbeat seq=154325 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=24
+14:05:26 heartbeat seq=154427 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=25
+14:05:27 heartbeat seq=154527 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=25
+14:05:28 heartbeat seq=154629 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=25
+14:05:29 heartbeat seq=154730 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=25
+14:05:30 heartbeat seq=154831 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=25
+14:05:31 heartbeat seq=154932 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=25
+14:05:32 heartbeat seq=155033 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=26
+14:05:33 heartbeat seq=155134 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=27
+14:05:34 heartbeat seq=155235 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=27
+14:05:35 # room light=off fan=0
+14:05:35 heartbeat seq=155336 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=27
+14:05:36 heartbeat seq=155437 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=27
+14:05:37 heartbeat seq=155538 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=27
+14:05:38 heartbeat seq=155639 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=27
+14:05:39 heartbeat seq=155740 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=27
+14:05:40 heartbeat seq=155841 gesture=0 from=98:88:E0:70:F0:0C rssi=-76 missed=27
+14:05:41 heartbeat seq=155942 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=30
+14:05:42 heartbeat seq=156044 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=30
+14:05:43 heartbeat seq=156144 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=30
+14:05:44 heartbeat seq=156246 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=30
+14:05:45 heartbeat seq=156346 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=30
+14:05:45 # room light=off fan=0
+14:05:46 heartbeat seq=156448 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=30
+14:05:47 heartbeat seq=156548 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=30
+14:05:48 heartbeat seq=156650 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=31
+14:05:48 gesture seq=156652 gesture=2 from=98:88:E0:70:F0:0C rssi=-53 missed=31
+14:05:48 # event Wand: flick
+14:05:48 # gesture flick published
+14:05:49 # room light=off fan=1
+14:05:49 # event Quạt mức 1
+14:05:49 heartbeat seq=156752 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=32
+14:05:50 heartbeat seq=156853 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=33
+14:05:51 heartbeat seq=156954 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=34
+14:05:52 heartbeat seq=157055 gesture=0 from=98:88:E0:70:F0:0C rssi=-57 missed=34
+14:05:53 heartbeat seq=157156 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=35
+14:05:54 heartbeat seq=157257 gesture=0 from=98:88:E0:70:F0:0C rssi=-63 missed=36
+14:05:55 heartbeat seq=157358 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=37
+14:05:56 heartbeat seq=157459 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=37
+14:05:57 heartbeat seq=157560 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=38
+14:05:58 heartbeat seq=157661 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=38
+14:05:59 # room light=off fan=1
+14:05:59 heartbeat seq=157762 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=38
+14:06:00 heartbeat seq=157863 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=38
+14:06:01 heartbeat seq=157964 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=39
+14:06:02 heartbeat seq=158066 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=39
+14:06:03 heartbeat seq=158166 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=40
+14:06:04 heartbeat seq=158268 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=40
+14:06:05 heartbeat seq=158368 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=43
+14:06:06 heartbeat seq=158470 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=43
+14:06:07 heartbeat seq=158570 gesture=0 from=98:88:E0:70:F0:0C rssi=-45 missed=43
+14:06:08 heartbeat seq=158672 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=43
+14:06:09 gesture seq=158766 gesture=1 from=98:88:E0:70:F0:0C rssi=-47 missed=43
+14:06:09 # event Wand: circle
+14:06:09 # gesture circle published
+14:06:09 heartbeat seq=158774 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=43
+14:06:09 # room light=off fan=1
+14:06:10 # room light=on fan=1
+14:06:10 # event Đèn bật
+14:06:10 heartbeat seq=158875 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=44
+14:06:11 heartbeat seq=158976 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=45
+14:06:12 gesture seq=159050 gesture=1 from=98:88:E0:70:F0:0C rssi=-47 missed=45
+14:06:12 # event Wand: circle
+14:06:12 # gesture circle published
+14:06:12 heartbeat seq=159078 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=45
+14:06:13 # room light=off fan=1
+14:06:13 # event Đèn tắt
+14:06:13 heartbeat seq=159179 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=45
+14:06:14 heartbeat seq=159280 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=45
+14:06:15 gesture seq=159300 gesture=1 from=98:88:E0:70:F0:0C rssi=-50 missed=45
+14:06:15 # event Wand: circle
+14:06:15 # gesture circle published
+14:06:15 # room light=on fan=1
+14:06:15 # event Đèn bật
+14:06:15 heartbeat seq=159382 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=45
+14:06:16 heartbeat seq=159483 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=47
+14:06:17 gesture seq=159564 gesture=1 from=98:88:E0:70:F0:0C rssi=-52 missed=48
+14:06:17 # event Wand: circle
+14:06:17 # gesture circle published
+14:06:17 heartbeat seq=159585 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=48
+14:06:18 # room light=off fan=1
+14:06:18 # event Đèn tắt
+14:06:18 heartbeat seq=159686 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=48
+14:06:19 gesture seq=159752 gesture=2 from=98:88:E0:70:F0:0C rssi=-52 missed=48
+14:06:19 # event Wand: flick
+14:06:19 # gesture flick published
+14:06:19 heartbeat seq=159788 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=48
+14:06:20 # room light=off fan=2
+14:06:20 # event Quạt mức 2
+14:06:20 heartbeat seq=159889 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=49
+14:06:21 gesture seq=159949 gesture=2 from=98:88:E0:70:F0:0C rssi=-51 missed=49
+14:06:21 # event Wand: flick
+14:06:21 # gesture flick published
+14:06:21 heartbeat seq=159991 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=49
+14:06:22 # room light=off fan=3
+14:06:22 # event Quạt mức 3
+14:06:22 heartbeat seq=160093 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=49
+14:06:23 heartbeat seq=160193 gesture=0 from=98:88:E0:70:F0:0C rssi=-65 missed=49
+14:06:24 gesture seq=160273 gesture=2 from=98:88:E0:70:F0:0C rssi=-61 missed=49
+14:06:24 # event Wand: flick
+14:06:24 # gesture flick published
+14:06:24 heartbeat seq=160296 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=49
+14:06:25 # room light=off fan=0
+14:06:25 # event Quạt tắt
+14:06:25 heartbeat seq=160396 gesture=0 from=98:88:E0:70:F0:0C rssi=-57 missed=51
+14:06:26 gesture seq=160473 gesture=2 from=98:88:E0:70:F0:0C rssi=-66 missed=52
+14:06:26 # event Wand: flick
+14:06:26 # gesture flick published
+14:06:26 heartbeat seq=160499 gesture=0 from=98:88:E0:70:F0:0C rssi=-61 missed=52
+14:06:27 # room light=off fan=1
+14:06:27 # event Quạt mức 1
+14:06:27 heartbeat seq=160599 gesture=0 from=98:88:E0:70:F0:0C rssi=-66 missed=54
+14:06:28 gesture seq=160653 gesture=2 from=98:88:E0:70:F0:0C rssi=-58 missed=54
+14:06:28 # event Wand: flick
+14:06:28 # gesture flick published
+14:06:28 heartbeat seq=160702 gesture=0 from=98:88:E0:70:F0:0C rssi=-61 missed=54
+14:06:29 # room light=off fan=2
+14:06:29 # event Quạt mức 2
+14:06:29 gesture seq=160792 gesture=2 from=98:88:E0:70:F0:0C rssi=-61 missed=54
+14:06:29 # event Wand: flick
+14:06:29 # gesture flick published
+14:06:29 heartbeat seq=160804 gesture=0 from=98:88:E0:70:F0:0C rssi=-61 missed=54
+14:06:30 # room light=off fan=3
+14:06:30 # event Quạt mức 3
+14:06:30 heartbeat seq=160905 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=55
+14:06:31 gesture seq=160922 gesture=2 from=98:88:E0:70:F0:0C rssi=-59 missed=55
+14:06:31 # event Wand: flick
+14:06:31 # gesture flick published
+14:06:31 # room light=off fan=0
+14:06:31 # event Quạt tắt
+14:06:31 heartbeat seq=161007 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=55
+14:06:32 gesture seq=161084 gesture=1 from=98:88:E0:70:F0:0C rssi=-62 missed=55
+14:06:32 # event Wand: circle
+14:06:32 # gesture circle published
+14:06:32 heartbeat seq=161109 gesture=0 from=98:88:E0:70:F0:0C rssi=-61 missed=55
+14:06:33 # room light=on fan=0
+14:06:33 # event Đèn bật
+14:06:33 heartbeat seq=161210 gesture=0 from=98:88:E0:70:F0:0C rssi=-67 missed=55
+14:06:34 heartbeat seq=161311 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=55
+14:06:35 heartbeat seq=161412 gesture=0 from=98:88:E0:70:F0:0C rssi=-61 missed=55
+14:06:36 heartbeat seq=161513 gesture=0 from=98:88:E0:70:F0:0C rssi=-73 missed=56
+14:06:36 gesture seq=161522 gesture=1 from=98:88:E0:70:F0:0C rssi=-72 missed=57
+14:06:36 # event Wand: circle
+14:06:36 # gesture circle published
+14:06:37 # room light=off fan=0
+14:06:37 # event Đèn tắt
+14:06:37 heartbeat seq=161615 gesture=0 from=98:88:E0:70:F0:0C rssi=-63 missed=58
+14:06:38 gesture seq=161634 gesture=2 from=98:88:E0:70:F0:0C rssi=-64 missed=58
+14:06:38 # event Wand: flick
+14:06:38 # gesture flick published
+14:06:38 # room light=off fan=1
+14:06:38 # event Quạt mức 1
+14:06:38 heartbeat seq=161717 gesture=0 from=98:88:E0:70:F0:0C rssi=-60 missed=60
+14:06:39 heartbeat seq=161818 gesture=0 from=98:88:E0:70:F0:0C rssi=-64 missed=62
+14:06:40 gesture seq=161909 gesture=2 from=98:88:E0:70:F0:0C rssi=-82 missed=65
+14:06:40 # event Wand: flick
+14:06:40 # gesture flick published
+14:06:40 heartbeat seq=161920 gesture=0 from=98:88:E0:70:F0:0C rssi=-72 missed=66
+14:06:41 # room light=off fan=2
+14:06:41 # event Quạt mức 2
+14:06:41 heartbeat seq=162021 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=69
+14:06:42 heartbeat seq=162123 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=70
+14:06:43 gesture seq=162175 gesture=1 from=98:88:E0:70:F0:0C rssi=-51 missed=70
+14:06:43 # event Wand: circle
+14:06:43 # gesture circle published
+14:06:43 heartbeat seq=162224 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=70
+14:06:44 # room light=on fan=2
+14:06:44 # event Đèn bật
+14:06:44 heartbeat seq=162326 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=71
+14:06:45 heartbeat seq=162426 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=71
+14:06:46 heartbeat seq=162528 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=71
+14:06:47 gesture seq=162564 gesture=1 from=98:88:E0:70:F0:0C rssi=-49 missed=71
+14:06:47 # event Wand: circle
+14:06:47 # gesture circle published
+14:06:47 # room light=off fan=2
+14:06:47 # event Đèn tắt
+14:06:47 heartbeat seq=162629 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=72
+14:06:48 heartbeat seq=162731 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=72
+14:06:49 heartbeat seq=162832 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=72
+14:06:50 heartbeat seq=162933 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=72
+14:06:51 heartbeat seq=163034 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=72
+14:06:52 gesture seq=163128 gesture=2 from=98:88:E0:70:F0:0C rssi=-50 missed=73
+14:06:52 # event Wand: flick
+14:06:52 # gesture flick published
+14:06:52 heartbeat seq=163136 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=73
+14:06:53 # room light=off fan=3
+14:06:53 # event Quạt mức 3
+14:06:53 heartbeat seq=163237 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=73
+14:06:54 gesture seq=163330 gesture=2 from=98:88:E0:70:F0:0C rssi=-54 missed=73
+14:06:54 # event Wand: flick
+14:06:54 # gesture flick published
+14:06:54 heartbeat seq=163339 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=73
+14:06:55 # room light=off fan=0
+14:06:55 # event Quạt tắt
+14:06:55 heartbeat seq=163440 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=75
+14:06:56 heartbeat seq=163541 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=76
+14:06:57 heartbeat seq=163642 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=77
+14:06:58 heartbeat seq=163743 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=79
+14:06:59 gesture seq=163813 gesture=2 from=98:88:E0:70:F0:0C rssi=-62 missed=82
+14:06:59 # event Wand: flick
+14:06:59 # gesture flick published
+14:06:59 heartbeat seq=163845 gesture=0 from=98:88:E0:70:F0:0C rssi=-64 missed=83
+14:07:00 # room light=off fan=1
+14:07:00 # event Quạt mức 1
+14:07:00 heartbeat seq=163946 gesture=0 from=98:88:E0:70:F0:0C rssi=-63 missed=83
+14:07:01 gesture seq=164013 gesture=2 from=98:88:E0:70:F0:0C rssi=-54 missed=83
+14:07:01 # event Wand: flick
+14:07:01 # gesture flick published
+14:07:01 heartbeat seq=164048 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=83
+14:07:02 # room light=off fan=2
+14:07:02 # event Quạt mức 2
+14:07:02 heartbeat seq=164150 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=83
+14:07:03 heartbeat seq=164250 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=84
+14:07:04 heartbeat seq=164352 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=84
+14:07:05 gesture seq=164411 gesture=1 from=98:88:E0:70:F0:0C rssi=-51 missed=84
+14:07:05 # event Wand: circle
+14:07:05 # gesture circle published
+14:07:05 heartbeat seq=164453 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=84
+14:07:06 # room light=on fan=2
+14:07:06 # event Đèn bật
+14:07:06 heartbeat seq=164555 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=84
+14:07:07 gesture seq=164629 gesture=1 from=98:88:E0:70:F0:0C rssi=-51 missed=84
+14:07:07 # event Wand: circle
+14:07:07 # gesture circle published
+14:07:07 heartbeat seq=164656 gesture=0 from=98:88:E0:70:F0:0C rssi=-53 missed=84
+14:07:08 # room light=off fan=2
+14:07:08 # event Đèn tắt
+14:07:08 heartbeat seq=164758 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=84
+14:07:09 gesture seq=164808 gesture=2 from=98:88:E0:70:F0:0C rssi=-49 missed=84
+14:07:09 # event Wand: flick
+14:07:09 # gesture flick published
+14:07:09 heartbeat seq=164860 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=84
+14:07:10 # room light=off fan=3
+14:07:10 # event Quạt mức 3
+14:07:10 heartbeat seq=164961 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=84
+14:07:11 heartbeat seq=165062 gesture=0 from=98:88:E0:70:F0:0C rssi=-60 missed=84
+14:07:12 heartbeat seq=165163 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=85
+14:07:13 heartbeat seq=165264 gesture=0 from=98:88:E0:70:F0:0C rssi=-74 missed=88
+14:07:14 heartbeat seq=165365 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=88
+14:07:15 heartbeat seq=165466 gesture=0 from=98:88:E0:70:F0:0C rssi=-69 missed=89
+14:07:17 heartbeat seq=165668 gesture=0 from=98:88:E0:70:F0:0C rssi=-67 missed=90
+14:07:18 heartbeat seq=165769 gesture=0 from=98:88:E0:70:F0:0C rssi=-66 missed=90
+14:07:19 heartbeat seq=165870 gesture=0 from=98:88:E0:70:F0:0C rssi=-73 missed=90
+14:07:20 # room light=off fan=3
+14:07:20 # room light=off fan=3
+14:07:20 heartbeat seq=165971 gesture=0 from=98:88:E0:70:F0:0C rssi=-81 missed=97
+14:07:21 heartbeat seq=166072 gesture=0 from=98:88:E0:70:F0:0C rssi=-66 missed=102
+14:07:22 heartbeat seq=166174 gesture=0 from=98:88:E0:70:F0:0C rssi=-67 missed=103
+14:07:23 heartbeat seq=166274 gesture=0 from=98:88:E0:70:F0:0C rssi=-67 missed=106
+14:07:24 heartbeat seq=166376 gesture=0 from=98:88:E0:70:F0:0C rssi=-83 missed=112
+14:07:25 # room light=off fan=3
+14:07:26 heartbeat seq=166578 gesture=0 from=98:88:E0:70:F0:0C rssi=-84 missed=227
+14:07:27 heartbeat seq=166678 gesture=0 from=98:88:E0:70:F0:0C rssi=-68 missed=234
+14:07:28 heartbeat seq=166780 gesture=0 from=98:88:E0:70:F0:0C rssi=-64 missed=236
+14:07:29 heartbeat seq=166881 gesture=0 from=98:88:E0:70:F0:0C rssi=-78 missed=240
+14:07:30 # room light=off fan=3
+14:07:30 heartbeat seq=166982 gesture=0 from=98:88:E0:70:F0:0C rssi=-77 missed=253
+14:07:31 # room light=off fan=0
+14:07:31 # event Quạt tắt
+14:07:31 heartbeat seq=167083 gesture=0 from=98:88:E0:70:F0:0C rssi=-79 missed=261
+14:07:32 heartbeat seq=167184 gesture=0 from=98:88:E0:70:F0:0C rssi=-86 missed=276
+14:07:33 heartbeat seq=167285 gesture=0 from=98:88:E0:70:F0:0C rssi=-93 missed=328
+14:07:34 heartbeat seq=167386 gesture=0 from=98:88:E0:70:F0:0C rssi=-66 missed=342
+14:07:35 heartbeat seq=167487 gesture=0 from=98:88:E0:70:F0:0C rssi=-66 missed=343
+14:07:36 heartbeat seq=167588 gesture=0 from=98:88:E0:70:F0:0C rssi=-84 missed=355
+14:07:37 # room light=off fan=0
+14:07:37 heartbeat seq=167689 gesture=0 from=98:88:E0:70:F0:0C rssi=-76 missed=377
+14:07:38 # room light=off fan=1
+14:07:38 # event Quạt mức 1
+14:07:38 heartbeat seq=167790 gesture=0 from=98:88:E0:70:F0:0C rssi=-63 missed=379
+14:07:39 heartbeat seq=167891 gesture=0 from=98:88:E0:70:F0:0C rssi=-74 missed=382
+14:07:40 heartbeat seq=167992 gesture=0 from=98:88:E0:70:F0:0C rssi=-68 missed=386
+14:07:41 heartbeat seq=168093 gesture=0 from=98:88:E0:70:F0:0C rssi=-62 missed=386
+14:07:42 heartbeat seq=168195 gesture=0 from=98:88:E0:70:F0:0C rssi=-62 missed=386
+14:07:43 heartbeat seq=168295 gesture=0 from=98:88:E0:70:F0:0C rssi=-67 missed=386
+14:07:44 heartbeat seq=168397 gesture=0 from=98:88:E0:70:F0:0C rssi=-63 missed=388
+14:07:45 heartbeat seq=168497 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=390
+14:07:46 gesture seq=168537 gesture=2 from=98:88:E0:70:F0:0C rssi=-64 missed=391
+14:07:46 # event Wand: flick
+14:07:46 # gesture flick published
+14:07:46 heartbeat seq=168600 gesture=0 from=98:88:E0:70:F0:0C rssi=-67 missed=392
+14:07:47 # room light=off fan=2
+14:07:47 # event Quạt mức 2
+14:07:47 heartbeat seq=168700 gesture=0 from=98:88:E0:70:F0:0C rssi=-65 missed=393
+14:07:48 heartbeat seq=168802 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=393
+14:07:49 gesture seq=168843 gesture=1 from=98:88:E0:70:F0:0C rssi=-59 missed=393
+14:07:49 # event Wand: circle
+14:07:49 # gesture circle published
+14:07:49 # room light=on fan=2
+14:07:49 # event Đèn bật
+14:07:49 heartbeat seq=168904 gesture=0 from=98:88:E0:70:F0:0C rssi=-62 missed=394
+14:07:50 heartbeat seq=169005 gesture=0 from=98:88:E0:70:F0:0C rssi=-61 missed=395
+14:07:51 heartbeat seq=169106 gesture=0 from=98:88:E0:70:F0:0C rssi=-63 missed=396
+14:07:52 heartbeat seq=169207 gesture=0 from=98:88:E0:70:F0:0C rssi=-63 missed=398
+14:07:53 heartbeat seq=169308 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=398
+14:07:54 gesture seq=169368 gesture=1 from=98:88:E0:70:F0:0C rssi=-48 missed=398
+14:07:54 # event Wand: circle
+14:07:54 # gesture circle published
+14:07:54 heartbeat seq=169410 gesture=0 from=98:88:E0:70:F0:0C rssi=-56 missed=398
+14:07:55 # room light=off fan=2
+14:07:55 # event Đèn tắt
+14:07:55 gesture seq=169449 gesture=2 from=98:88:E0:70:F0:0C rssi=-48 missed=398
+14:07:55 # event Wand: flick
+14:07:55 # gesture flick published
+14:07:55 heartbeat seq=169512 gesture=0 from=98:88:E0:70:F0:0C rssi=-50 missed=398
+14:07:56 # room light=off fan=3
+14:07:56 # event Quạt mức 3
+14:07:56 heartbeat seq=169613 gesture=0 from=98:88:E0:70:F0:0C rssi=-65 missed=398
+14:07:57 gesture seq=169707 gesture=2 from=98:88:E0:70:F0:0C rssi=-55 missed=398
+14:07:57 # event Wand: flick
+14:07:57 # gesture flick published
+14:07:57 heartbeat seq=169715 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=398
+14:07:58 # room light=off fan=0
+14:07:58 # event Quạt tắt
+14:07:58 heartbeat seq=169816 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=398
+14:07:59 heartbeat seq=169917 gesture=0 from=98:88:E0:70:F0:0C rssi=-66 missed=398
+14:08:00 heartbeat seq=170018 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=400
+14:08:01 heartbeat seq=170119 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=400
+14:08:02 gesture seq=170140 gesture=2 from=98:88:E0:70:F0:0C rssi=-50 missed=400
+14:08:02 # event Wand: flick
+14:08:02 # gesture flick published
+14:08:02 # room light=off fan=1
+14:08:02 # event Quạt mức 1
+14:08:02 heartbeat seq=170222 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=400
+14:08:03 heartbeat seq=170322 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=400
+14:08:04 heartbeat seq=170424 gesture=0 from=98:88:E0:70:F0:0C rssi=-48 missed=400
+14:08:05 heartbeat seq=170524 gesture=0 from=98:88:E0:70:F0:0C rssi=-49 missed=400
+14:08:06 heartbeat seq=170626 gesture=0 from=98:88:E0:70:F0:0C rssi=-51 missed=400
+14:08:07 heartbeat seq=170726 gesture=0 from=98:88:E0:70:F0:0C rssi=-66 missed=401
+14:08:08 heartbeat seq=170828 gesture=0 from=98:88:E0:70:F0:0C rssi=-54 missed=401
+14:08:09 heartbeat seq=170929 gesture=0 from=98:88:E0:70:F0:0C rssi=-55 missed=401
+14:08:10 heartbeat seq=171030 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=401
+14:08:11 heartbeat seq=171131 gesture=0 from=98:88:E0:70:F0:0C rssi=-52 missed=402
+14:08:12 gesture seq=171153 gesture=2 from=98:88:E0:70:F0:0C rssi=-53 missed=402
+14:08:12 # event Wand: flick
+14:08:12 # gesture flick published
+14:08:12 # room light=off fan=2
+14:08:12 # event Quạt mức 2
+14:08:12 heartbeat seq=171233 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=402
+14:08:13 heartbeat seq=171334 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=403
+14:08:14 heartbeat seq=171435 gesture=0 from=98:88:E0:70:F0:0C rssi=-68 missed=403
+14:08:15 heartbeat seq=171536 gesture=0 from=98:88:E0:70:F0:0C rssi=-65 missed=403
+14:08:16 heartbeat seq=171637 gesture=0 from=98:88:E0:70:F0:0C rssi=-68 missed=403
+14:08:17 heartbeat seq=171738 gesture=0 from=98:88:E0:70:F0:0C rssi=-68 missed=405
+14:08:18 heartbeat seq=171839 gesture=0 from=98:88:E0:70:F0:0C rssi=-82 missed=417
+14:08:19 gesture seq=171889 gesture=2 from=98:88:E0:70:F0:0C rssi=-78 missed=421
+14:08:19 # event Wand: flick
+14:08:19 # gesture flick published
+14:08:19 heartbeat seq=171941 gesture=0 from=98:88:E0:70:F0:0C rssi=-75 missed=424
+14:08:20 # room light=off fan=3
+14:08:20 # event Quạt mức 3
+14:08:20 heartbeat seq=172042 gesture=0 from=98:88:E0:70:F0:0C rssi=-79 missed=431
+14:08:21 heartbeat seq=172143 gesture=0 from=98:88:E0:70:F0:0C rssi=-64 missed=431
+14:08:22 heartbeat seq=172245 gesture=0 from=98:88:E0:70:F0:0C rssi=-61 missed=432
+14:08:23 heartbeat seq=172345 gesture=0 from=98:88:E0:70:F0:0C rssi=-58 missed=432
+14:08:24 heartbeat seq=172447 gesture=0 from=98:88:E0:70:F0:0C rssi=-70 missed=435
+14:08:25 heartbeat seq=172547 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=436
+14:08:26 heartbeat seq=172649 gesture=0 from=98:88:E0:70:F0:0C rssi=-64 missed=436
+14:08:27 heartbeat seq=172749 gesture=0 from=98:88:E0:70:F0:0C rssi=-63 missed=438
+14:08:28 gesture seq=172802 gesture=1 from=98:88:E0:70:F0:0C rssi=-59 missed=439
+14:08:28 # event Wand: circle
+14:08:28 # gesture circle published
+14:08:28 heartbeat seq=172852 gesture=0 from=98:88:E0:70:F0:0C rssi=-59 missed=440
+14:08:29 # room light=on fan=3
+14:08:29 # event Đèn bật
+14:08:31 # event Mất kết nối wand
+14:08:39 # room light=on fan=3
+14:08:49 # room light=on fan=3
+14:08:59 # room light=on fan=3
+14:09:05 # event MQTT mất kết nối
