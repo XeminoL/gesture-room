@@ -1,6 +1,6 @@
 # Gesture Room
 
-A hand-held wand recognises two hand gestures on the device and switches a room light and a three-speed fan. Course project for CO3037 Internet of Things, HCMUT, semester 261.
+A hand-held wand recognises two hand gestures on the device and switches a room light and a three-speed fan.
 
 - **circle**: toggles the light
 - **flick**: steps the fan 0 → 1 → 2 → 3 → 0
@@ -107,12 +107,3 @@ The current model was trained on 207 segments (idle 77, circle 69, flick 61); 5-
 python tools/watch_hub.py --hub COM7 --log docs/evidence/<name>.log --all    # hub log with heartbeats, gestures and room state
 python tools/measure_live.py --hub COM7 --log docs/evidence/<name>.log       # prompts gestures and times the room response
 ```
-
-## Team
-
-| Member | Main work |
-|---|---|
-| Đặng Thái Khang (XeminoL) | wand and hub firmware, ESP-NOW, TinyML pipeline and data, hub web panel, OTA, measurements |
-| Nguyễn Đình Khoa (Khoanguyene) | laptop gateway, Tasmota relay control, CoreIOT dashboard, rule chain and alarm, room simulator |
-
-AI tools (Claude Code) were used for parts of the code and documentation; the report states the extent.
