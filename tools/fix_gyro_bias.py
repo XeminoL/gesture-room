@@ -1,8 +1,3 @@
-"""Remove the gyro bias from sessions recorded while the wand had skipped its calibration.
-
-Bias at rest was measured from each session's raw stream (still windows: |a| = 1 g, gyro steady).
-right-174142 has no stream; it ran on the same boot as left-174047, so it gets that bias.
-"""
 import csv
 from pathlib import Path
 

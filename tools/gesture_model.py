@@ -1,5 +1,3 @@
-"""Train, predict, and evaluate an offline gesture model from labeled CSV clips."""
-
 import argparse
 import csv
 import hashlib
@@ -135,7 +133,7 @@ def evaluate(model, folder):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Train, predict, and evaluate an offline gesture model from labeled CSV clips")
     modes = parser.add_subparsers(dest="mode", required=True)
     training = modes.add_parser("train")
     training.add_argument("folder", type=Path)

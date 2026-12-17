@@ -42,7 +42,6 @@ def main():
     files = sorted(p for label in tg.LABELS for folder in tg.FOLDERS[label]
                    for p in (tg.DATA_DIR / folder).glob("*.csv"))
     output = []
-    # Windows caps a command line near 32 KB, so pass the files in batches
     for start in range(0, len(files), BATCH_SIZE):
         batch = [str(p) for p in files[start:start + BATCH_SIZE]]
         output += subprocess.run([str(BINARY)] + batch, check=True, capture_output=True, text=True,

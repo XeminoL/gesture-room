@@ -17,7 +17,6 @@ WAND_BOOT_SECONDS = 4
 
 
 def parse_wand_line(line, counter):
-    """The wand prints t_ms,ax,ay,az,gx,gy,gz while streaming over its own USB port."""
     fields = line.split(",")
     if len(fields) != 7:
         return None
@@ -53,7 +52,6 @@ def record(port, label, count, seconds, output, from_wand=False):
     hub.open()
     try:
         if from_wand:
-            # opening the port can restart the C6, give it time to boot before asking for the stream
             time.sleep(WAND_BOOT_SECONDS)
         hub.reset_input_buffer()
         hub.write(WAND_STREAM_TOGGLE if from_wand else SAMPLES_ON)

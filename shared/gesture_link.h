@@ -14,7 +14,6 @@ enum LinkKind : uint8_t {
   LINK_SAMPLE = 2,
 };
 
-// codes match the label order in tools/train_gestures.py (idle = 0)
 enum Gesture : uint8_t {
   GESTURE_NONE = 0,
   GESTURE_CIRCLE = 1,

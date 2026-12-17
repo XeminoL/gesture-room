@@ -19,15 +19,11 @@ constexpr uint8_t HEARTBEAT_COPIES = 1;
 constexpr uint8_t GESTURE_COPIES = 3;
 constexpr uint8_t STREAM_SEGMENT = 0;
 constexpr float CONFIDENCE_THRESHOLD = 0.7f;
-// one command per motion: ignore what follows a sent gesture for a moment
 constexpr uint32_t GESTURE_COOLDOWN_MS = 700;
-// one circle takes longer than 0.55 s and one flick less than 1.2 s (100 Hz samples)
 constexpr size_t CIRCLE_MIN_SAMPLES = 55;
 constexpr size_t FLICK_MAX_SAMPLES = 120;
-// a long flick is often the end of a circle, so it has to be a confident one
 constexpr size_t FLICK_LONG_SAMPLES = 90;
 constexpr float FLICK_LONG_MIN_CONFIDENCE = 0.9f;
-// quick twitches of the hand look like very short flicks: drop the shortest, demand confidence from the rest
 constexpr size_t FLICK_MIN_SAMPLES = 25;
 constexpr size_t FLICK_SHORT_SAMPLES = 35;
 constexpr float FLICK_SHORT_MIN_CONFIDENCE = 0.9f;

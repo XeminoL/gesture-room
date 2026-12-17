@@ -8,8 +8,6 @@
 
 #include "gesture_link.h"
 
-// the broker runs on the laptop: the Wi-Fi gateway when the laptop shares the hotspot,
-// otherwise the address saved with setBrokerAddress
 constexpr uint16_t BROKER_PORT = 1884;
 constexpr char EVENT_TOPIC[] = "gesture-room/sim/event";
 constexpr char STATE_TOPIC[] = "gesture-room/sim/state";

@@ -69,7 +69,7 @@ class BridgeTests(unittest.TestCase):
                 for i, expected in enumerate((1, 2, 3, 0), 2):
                     send('flick', 'hub-boot-a-'+str(i))
                     self.assertEqual(demo.read_outputs(relay)['fanLevel'], expected)
-                    self.assertTrue(relay.light)  # Duplicate circle did not toggle back.
+                    self.assertTrue(relay.light)
                 send('circle', 'hub-boot-a-6')
                 self.assertFalse(relay.light)
             finally:

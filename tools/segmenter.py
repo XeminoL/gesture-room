@@ -10,8 +10,6 @@ COOLDOWN_SAMPLES = 40
 
 
 class Segmenter:
-    """Cut a 100 Hz IMU stream into motion segments; the wand runs the same rules in C++."""
-
     def __init__(self):
         self.history = []
         self.segment = None
@@ -38,22 +36,3 @@ class Segmenter:
         self.history.append(sample)
         del self.history[:-PRE_ROLL]
         return finished
-
-
-def segments_in(stream):
-    segmenter = Segmenter()
-    found = []
-    for sample in stream:
-        segment = segmenter.push(sample)
-        if segment is not None:
-            found.append(segment)
-    return found
-
-
-def crop(recording):
-    """Main motion segment inside a button-held recording, padded so a short take still ends."""
-    padded = np.vstack([recording, np.tile(recording[-1:] * [1, 1, 1, 0, 0, 0], (QUIET_SAMPLES + 1, 1))])
-    found = segments_in(padded)
-    if not found:
-        return None
-    return max(found, key=lambda s: np.abs(s[:, 3:]).sum())

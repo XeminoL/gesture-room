@@ -1,9 +1,3 @@
-"""Run the Gesture Room simulator as a CoreIOT HTTPS device (no ESP32 needed).
-
-Uses the access token of the *Gesture Room Simulator* device. The token is read
-from a hidden prompt and is never printed or written to the project directory.
-"""
-
 import argparse
 import json
 import sqlite3
@@ -55,7 +49,6 @@ class DeviceHTTP:
                 except json.JSONDecodeError:
                     return payload.decode("utf-8", errors="replace")
         except HTTPError as exc:
-            # urllib exceptions include the token-bearing URL; do not print them.
             raise RuntimeError(f"CoreIOT returned HTTP {exc.code} for {resource.split('/')[0]}") from None
         except URLError as exc:
             reason = getattr(exc, "reason", None)
@@ -145,7 +138,7 @@ def serve(device, store):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Run the Gesture Room simulator as a CoreIOT HTTPS device, no ESP32 needed")
     parser.add_argument("--host", default="https://app.coreiot.io")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     parser.add_argument("--once", action="store_true", help="Send current simulator values and exit")

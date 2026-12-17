@@ -1,5 +1,3 @@
-"""Desktop dashboard for Gesture Room simulation."""
-
 import argparse
 import tkinter as tk
 from datetime import datetime
@@ -107,7 +105,7 @@ def build_demo(window, store, *, auto_fan=True):
             history.insert("", "end", values=(
                 stamp, event["source"], EVENT_NAMES[event["action"]],
                 "Bật" if values["lightOn"] else "Tắt", FAN_LEVELS[values["fanLevel"]],
-                "—" if temperature is None else f"{temperature:g} °C",
+                "-" if temperature is None else f"{temperature:g} °C",
             ))
 
     def apply(action, value=None):
@@ -122,7 +120,7 @@ def build_demo(window, store, *, auto_fan=True):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Desktop dashboard for Gesture Room simulation")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     parser.add_argument("--cloud-rules", action="store_true",
                         help="Let the cloud or gateway decide when to turn the fan on")

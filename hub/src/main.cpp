@@ -119,7 +119,6 @@ void printLinkPacket(const ReceivedPacket &received, const LinkPacket &packet) {
                 missedPackets);
 }
 
-// samples only go out while a recorder asked for them and USB has room
 void printSamplePacket(const SamplePacket &packet) {
   if (!samplesRequested) {
     return;
@@ -145,7 +144,6 @@ void handleSerialCommands() {
     } else if (command == SAMPLES_OFF_COMMAND) {
       samplesRequested = false;
     } else if (command == BROKER_COMMAND) {
-      // "b 10.0.0.5" saves the broker address, a bare "b" goes back to the Wi-Fi gateway
       char address[COMMAND_LINE_LENGTH];
       size_t length = Serial.readBytesUntil('\n', address, sizeof(address) - 1);
       address[length] = '\0';
@@ -167,7 +165,6 @@ const char *gestureName(uint8_t gesture) {
   }
 }
 
-// blink in the loop so packets keep flowing while the light flashes
 void updateBlink() {
   if (blinkStepsLeft == 0 || static_cast<int32_t>(millis() - nextBlinkMs) < 0) {
     return;
@@ -182,7 +179,6 @@ void updateBlink() {
   }
 }
 
-// the LED follows the light state the gateway reports
 void onRoomState(bool light, int fanLevel, float temperature) {
   Serial.printf("# room light=%s fan=%d\n", light ? "on" : "off", fanLevel);
   roomLightOn = light;

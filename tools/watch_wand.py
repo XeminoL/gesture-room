@@ -34,7 +34,6 @@ def main():
                 log.write(entry + "\n")
                 log.flush()
         except KeyboardInterrupt:
-            # Ctrl+C still closes the port cleanly, so Windows does not keep it locked
             print("stopped", flush=True)
 
 if __name__ == "__main__":

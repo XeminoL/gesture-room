@@ -1,5 +1,3 @@
-"""Store simulated room state and events for the dashboard and MQTT gateway."""
-
 import json
 import math
 import sqlite3

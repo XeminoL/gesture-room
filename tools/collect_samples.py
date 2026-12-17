@@ -1,5 +1,3 @@
-"""Save one labeled MPU6050 gesture recording from the wand's Serial output."""
-
 from __future__ import annotations
 
 import argparse
@@ -17,13 +15,10 @@ LABELS = ("idle", "circle", "flick")
 
 
 def parse_sample(line: str) -> tuple[str, ...] | None:
-    """Ignore firmware diagnostics and reject malformed sample rows."""
     line = line.strip()
     if not line or line.startswith("#") or line == ",".join(HEADER):
         return None
     row = next(csv.reader([line]))
-    # Some wand builds append one auxiliary numeric field after the six IMU axes.
-    # Keep the recorded CSV format stable for training by discarding that field.
     if len(row) not in (len(HEADER), len(HEADER) + 1):
         return None
     try:
@@ -39,7 +34,6 @@ def parse_sample(line: str) -> tuple[str, ...] | None:
 
 
 def demo_samples(label: str, seconds: float):
-    """Yield synthetic rows for checking the recording workflow only."""
     count = max(1, round(seconds * 100))
     for i in range(count):
         phase = 2 * math.pi * i / max(1, count)
@@ -56,12 +50,10 @@ def demo_samples(label: str, seconds: float):
 
 def serial_samples(port: str, baud: int, seconds: float):
     try:
-        import serial  # type: ignore[import-not-found]
+        import serial
     except ImportError as exc:
         raise RuntimeError("Install pyserial first: python -m pip install pyserial") from exc
     with serial.Serial(port, baudrate=baud, timeout=0.25) as connection:
-        # Opening the port may reset the ESP32. Wait for its ready message, or
-        # briefly for a board that was already running before sending 's'.
         ready_deadline = time.monotonic() + 3.0
         while time.monotonic() < ready_deadline:
             line = connection.readline().decode("utf-8", errors="replace")
@@ -91,7 +83,6 @@ def serial_samples(port: str, baud: int, seconds: float):
 
 
 def file_samples(path: Path):
-    """Read a saved copy of the wand's Serial output."""
     with path.open(encoding="utf-8-sig") as handle:
         for line in handle:
             sample = parse_sample(line)
@@ -107,7 +98,7 @@ def safe_name(value: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Save one labeled MPU6050 gesture recording from the wand's Serial output")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--demo", action="store_true", help="Generate fake data to verify CSV saving")
     source.add_argument("--port", help="Serial port, for example COM5")

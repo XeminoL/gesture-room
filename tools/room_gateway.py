@@ -1,5 +1,3 @@
-"""Bridge the simulated Gesture Room to local MQTT and the CoreIOT Gateway API."""
-
 import argparse
 import asyncio
 import json
@@ -38,10 +36,8 @@ def publish(client, topic, data, *, retain=False):
 
 
 def drive_relays(client, tasmota_topic, state):
-    """Relay 1 is the light; relays 2-4 are fan levels 1-3, at most one of them on."""
     commands = [(f"cmnd/{tasmota_topic}/POWER1", state["lightOn"])]
     fan = [(f"cmnd/{tasmota_topic}/POWER{level + 1}", state["fanLevel"] == level) for level in (1, 2, 3)]
-    # switch the old fan relay off before the new one comes on
     for topic, on in sorted(commands + fan, key=lambda entry: entry[1]):
         client.publish(topic, "ON" if on else "OFF", qos=1)
 
@@ -245,7 +241,7 @@ def inject(host, port, topic, event):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Bridge the simulated Gesture Room to local MQTT and the CoreIOT Gateway API")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--broker", action="store_true", help="Run the loopback demo MQTT broker")
     mode.add_argument("--inject", choices=(*DEMO_INPUTS, "tasmota"),

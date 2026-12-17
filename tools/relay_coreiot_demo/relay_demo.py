@@ -1,7 +1,3 @@
-"""Simulated temperature -> CoreIOT rules -> USB Tasmota: fan levels on relays 1/3/4, light on relay 2.
-
-Run with the relay contacts disconnected. The device access token is never saved.
-"""
 import argparse
 from collections import deque
 import json
@@ -39,7 +35,6 @@ class Cloud:
         except HTTPError as exc:
             raise RuntimeError('CoreIOT HTTP ' + str(exc.code)) from None
         except (URLError, OSError, ValueError):
-            # Never expose an exception containing the token-bearing URL.
             raise RuntimeError('CoreIOT connection/response error') from None
 
 
@@ -131,7 +126,7 @@ def start_gesture_mqtt(host, port, inbox):
             print('Gesture MQTT connected', flush=True)
     def received(connection, userdata, message):
         if message.retain:
-            return  # Never replay an old gesture on reconnect.
+            return
         try:
             inbox.put(('gesture', parse_gesture(message.payload)))
         except (ValueError, UnicodeError):
@@ -157,7 +152,6 @@ def read_outputs(relay):
 
 
 def set_fan(relay, level):
-    # Break before make: every OFF must be acknowledged before the next ON.
     for ch in FAN_CHANNELS:
         relay.command(False, channel=ch)
     if level:
@@ -184,7 +178,6 @@ def worker(cloud, relay, inbox, stop, ready, feedback=None):
                                        'highTemperature': temperature >= 30,
                                        'simulated': True, 'temperatureSource': 'laptop-demo'})
             if feedback:
-                # the hub's web page shows the temperature and raises its own high-temperature alert
                 feedback({**states, 'temperature': temperature})
         log('startup_relays_off', **states)
         publish()
@@ -203,7 +196,6 @@ def worker(cloud, relay, inbox, stop, ready, feedback=None):
             elif kind == 'gesture':
                 if value['id'] in seen:
                     continue
-                # Reserve id before applying: duplicate delivery must not toggle twice.
                 seen.append(value['id'])
                 try:
                     states = read_outputs(relay)
@@ -232,7 +224,6 @@ def worker(cloud, relay, inbox, stop, ready, feedback=None):
                         states = read_outputs(relay)
                         result = states['fanLevel']
                     elif method == 'setRelay1':
-                        # Compatibility for the existing temperature Rule Chain.
                         states = set_fan(relay, 1 if target else 0)
                         result = states['fanLevel'] > 0
                     elif method == 'getRelay1':
@@ -276,7 +267,7 @@ def worker(cloud, relay, inbox, stop, ready, feedback=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Bridge CoreIOT rules and hub gestures to the USB Tasmota relays: fan on relays 1/3/4, light on relay 2')
     parser.add_argument('--port', required=True, help='Current Tasmota COM port')
     parser.add_argument('--gesture-mqtt-host', help='Optional broker already used by the YoloUNO hub')
     parser.add_argument('--gesture-mqtt-port', type=int, default=1884)

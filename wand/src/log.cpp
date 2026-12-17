@@ -5,7 +5,6 @@
 
 constexpr size_t LOG_LINE_LENGTH = 96;
 
-// skip the line when USB is not read, printing would block the loop
 void logWithoutBlocking(const char *format, ...) {
   char line[LOG_LINE_LENGTH];
   va_list args;

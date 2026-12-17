@@ -1,10 +1,3 @@
-"""Prompt gestures one by one and measure, from the hub's serial port, what was recognised and how long the
-room took to answer.
-
-Latency here runs from the hub publishing the gesture to the hub receiving the new room state, so it covers
-MQTT to the laptop, the relay bridge switching the relay and its report back. It does not include the time the
-wand needs to notice the end of the motion (8 quiet samples, 80 ms) or the radio hop from wand to hub.
-"""
 import argparse
 import random
 import statistics
@@ -32,7 +25,6 @@ def open_hub(port):
 
 
 def read_lines(hub, seconds, stop_on=None):
-    """Yield (time, line) until the time runs out or a line starts with stop_on."""
     end = time.monotonic() + seconds
     while time.monotonic() < end:
         line = hub.readline().decode("utf-8", errors="replace").strip()
@@ -61,13 +53,12 @@ def run_round(hub, expected, log):
     print(f"    {verdict}" + ("" if latency_ms is None else f", room answered in {latency_ms} ms"), flush=True)
     log.write(f"{datetime.now():%H:%M:%S},{expected},{recognised or ''},{'' if latency_ms is None else latency_ms}\n")
     log.flush()
-    # give the hand time to come back to rest before the next prompt
     time.sleep(1.5)
     return recognised, latency_ms
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(description="Prompt gestures one by one and measure recognition and room response time from the hub's serial port")
     parser.add_argument("--hub", required=True)
     parser.add_argument("--per-gesture", type=int, default=10)
     parser.add_argument("--idle-seconds", type=int, default=30,

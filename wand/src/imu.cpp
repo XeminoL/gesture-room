@@ -36,7 +36,6 @@ constexpr float STILL_LIMIT_DPS = 5.0f;
 constexpr uint32_t SETTLE_MS = 300;
 
 uint8_t imuAddress = 0;
-// measured on this MPU6050 on 26/11, used until a still start measures again
 float gyroBiasX = -25.07f;
 float gyroBiasY = -2.80f;
 float gyroBiasZ = -0.41f;
@@ -67,7 +66,6 @@ int16_t toInt16(const uint8_t *bytes) {
   return static_cast<int16_t>((bytes[0] << 8) | bytes[1]);
 }
 
-// a reset mid-transfer leaves the IMU holding SDA low; clock it free
 void releaseStuckBus() {
   pinMode(SDA_PIN, INPUT_PULLUP);
   pinMode(SCL_PIN, OUTPUT_OPEN_DRAIN);

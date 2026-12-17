@@ -10,18 +10,15 @@
 #include "gesture_link.h"
 #include "room_link.h"
 
-// file-local state, kept apart from main.cpp's names
 namespace {
 
 constexpr uint16_t WEB_PORT = 80;
 constexpr char HOST_NAME[] = "gesture-hub";
 constexpr size_t EVENT_COUNT = 40;
 constexpr size_t EVENT_TEXT_LENGTH = 72;
-// the wand sends a heartbeat every second, so three missing ones mean it is gone
 constexpr uint32_t WAND_TIMEOUT_MS = 3000;
 constexpr long TIME_ZONE_OFFSET_S = 7 * 3600;
 constexpr time_t CLOCK_VALID_AFTER = 1700000000;
-// same band as the CoreIOT rule chain: the fan comes on at 30 °C and goes off at 28 °C
 constexpr float HIGH_TEMPERATURE_C = 30.0f;
 constexpr float NORMAL_TEMPERATURE_C = 28.0f;
 
@@ -107,7 +104,7 @@ async function send(action){
 refresh();setInterval(refresh,1000);
 </script></body></html>)HTML";
 
-}  // namespace
+}
 
 void recordEvent(const char *format, ...) {
   Event &event = events[eventCount % EVENT_COUNT];
@@ -150,7 +147,6 @@ void sendState() {
   state["mqtt"] = brokerOnline;
   state["lastGesture"] = lastGesture;
   JsonArray list = state["events"].to<JsonArray>();
-  // newest first
   uint32_t kept = eventCount < EVENT_COUNT ? eventCount : EVENT_COUNT;
   for (uint32_t i = 0; i < kept; i++) {
     const Event &event = events[(eventCount - 1 - i) % EVENT_COUNT];
@@ -225,12 +221,10 @@ void notePanelGesture(const char *name, bool published) {
 
 void notePanelTemperature(float temperature) {
   roomTemperature = temperature;
-  // no reading from the gateway: show nothing rather than an old number
   if (isnan(temperature)) {
     highTemperature = false;
     return;
   }
-  // two thresholds so a reading hovering around 30 °C does not flood the log
   if (!highTemperature && temperature >= HIGH_TEMPERATURE_C) {
     highTemperature = true;
     recordEvent("Cảnh báo: nhiệt độ cao %.1f °C", temperature);
